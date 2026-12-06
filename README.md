@@ -136,3 +136,13 @@ c++ -O3 -std=c++20 scripts/search_rhoc16.cpp -o search_rhoc16
 The search report is a generation summary, not the formal certificate. The
 kernel-checked transition and leaf modules in that package establish the
 exhaustive covering-list result.
+
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted throughout
+with proof exploration, literature research, symbolic and finite computation,
+code and formal-proof development, verification, and manuscript drafting and
+revision. The author checked the resulting arguments, computations, code, and
+cited sources, reviewed and edited all AI-assisted material, and assumes
+responsibility for all content.
