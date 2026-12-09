@@ -11,11 +11,11 @@ This repository contains the manuscript
 by Tavis Rudd, together with its public
 computational evidence.
 
-In any finite projective plane of order \(q\), if \(\mathcal H\) is an
-arbitrary prescribed set of \(q+1\) points, every arc \(A\) disjoint from
-\(\mathcal H\) whose secants cover all points outside
-\(A\cup\mathcal H\) satisfies
-\(|A|\geq\sqrt{2q}+3/2-8/\sqrt{2q}\).  The first two secant moments give the
+In any finite projective plane of order q, if 𝓗 is an
+arbitrary prescribed set of q + 1 points, every arc A disjoint from
+𝓗 whose secants cover all points outside
+A ∪ 𝓗 satisfies
+$|A| \geq \sqrt{2q} + 3/2 - 8/\sqrt{2q}$.  The first two secant moments give the
 exact defect identity behind this universal bound, with pointwise
 nonnegative local summands. Equality converts the canonical
 secant-concurrency decomposition of the Kneser graph into a maximum-matching
@@ -23,10 +23,10 @@ design; over a finite field that design has a rank-three projective
 realization.  The same identity supplies a quantitative deletion bound away
 from equality.
 
-For the specialization \(\mathcal H=\mathcal C\), where \(\mathcal C\) is a
+For the specialization 𝓗 = 𝓒, where 𝓒 is a
 nonsingular conic, the paper classifies zero defect in characteristic two and
-determines \(\rho_{\mathcal C}(13)=8\), \(\rho_{\mathcal C}(16)=9\),
-\(\rho_{\mathcal C}(17)=9\), and \(\rho_{\mathcal C}(19)=10\). The defect
+determines $\rho_{\mathcal C}(13) = 8$, $\rho_{\mathcal C}(16) = 9$,
+$\rho_{\mathcal C}(17) = 9$, and $\rho_{\mathcal C}(19) = 10$. The defect
 identity, equality criterion, and deletion stability are independently
 formalized in Lean; the finite-field values use the trust boundaries stated
 below.
@@ -53,17 +53,17 @@ and classical inputs. The Lean sources are not bundled here.
 - `check_evaluation_dichotomy.py` — small-field checks of the sharp
   evaluation threshold.
 - `check_q11_structure.py` and `check_q11_structure.cpp` — independent
-  \(q=11\) structure, invariance, and mutation checks.
+  q = 11 structure, invariance, and mutation checks.
 - `check_match10_rank_three.py`, its JSON certificate, and checksum —
   rank-three realization evidence.
-- The exact \(q=16\) augmentation generator `scripts/search_rhoc16.cpp` with
+- The exact q = 16 augmentation generator `scripts/search_rhoc16.cpp` with
   its frozen report, and the line–triangle pattern checker
   `scripts/check_q16_uncovered_patterns.py` with its JSON certificate for the
-  \(2630+3\) terminal partition, are in the `finitegeom-q16-certificates`
+  2630 + 3 terminal partition, are in the `finitegeom-q16-certificates`
   package pinned above, not in this repository.
 - `small_odd_relative_conic_classifier.cpp`, its four canonical JSON
-  summaries, the independent \(q=13\) frame check, and their checksum —
-  exhaustive lower classifications at \(q=13,17,19\). Lean independently
+  summaries, the independent q = 13 frame check, and their checksum —
+  exhaustive lower classifications at q = 13, 17, 19. Lean independently
   checks all three attaining witnesses; the lower classifications remain
   trusted executions, as stated in the manuscript.
 
@@ -126,7 +126,7 @@ diff -u small_odd_q13_frame_check.json /var/tmp/q13-frame.json
 sha256sum -c small_odd_relative_conic.sha256
 ```
 
-Regenerate the \(q=16\) search report from the same package checkout with:
+Regenerate the q = 16 search report from the same package checkout with:
 
 ```text
 c++ -O3 -std=c++20 scripts/search_rhoc16.cpp -o search_rhoc16
@@ -140,7 +140,7 @@ exhaustive covering-list result.
 ## AI assistance
 
 This project was developed with extensive assistance from OpenAI Codex and
-Anthropic Claude. Under the author's direction, the systems assisted throughout
+Anthropic Claude. Under the author's direction, the systems assisted
 with proof exploration, literature research, symbolic and finite computation,
 code and formal-proof development, verification, and manuscript drafting and
 revision. The author checked the resulting arguments, computations, code, and

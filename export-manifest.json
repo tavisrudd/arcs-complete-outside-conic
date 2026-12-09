@@ -1,5 +1,5 @@
 {
-  "content_sha256": "6a7fc80cb87c8428db817519ca500a59cc27097cc66d400cdcfd0fa184f1a54e",
+  "content_sha256": "764ded96679d166080ae3445c5981ccab4add0682d93698cc26c937739b36911",
   "excluded_path_count": 123,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -35,35 +35,35 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "debe1d250ab556a1c70fa9f0132dcf3cd95d194628faaaf822c01b3d61e17225",
+      "sha256": "80babaaf459d1cef1a62d7d37d11f78e3084f9d96b35a71458c09082e309f2d6",
       "source_blob": null
     },
     {
-      "bytes": 6477,
+      "bytes": 6397,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "04272ae068eed57e34c48814cd08969ec5060a1761a9ac2415cbfd15568f3d8d",
-      "source_blob": "b0af4978778ec1dd4478b3592627775530c3d275"
+      "sha256": "15390774708329cbac037237eea146a7092693892404cfeba6ea7a73a0a305c5",
+      "source_blob": "3748443a993d905b8abc3fd99e42ddd1332c1fc3"
     },
     {
-      "bytes": 259058,
+      "bytes": 259030,
       "mode": "100644",
       "path": "arcs_complete_outside_conic.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "24e29888fb1fcf13b4bb52ff0b66a7330212b598c8b094e51ed12c34bdb18238",
-      "source_blob": "f18c09f8c490a3f9d4a47f0da309e0541da2f6b0"
+      "sha256": "203b70fbd7cdd692b07b636ed3a78d29a4fec48e877de69874dd11275d95fb36",
+      "source_blob": "c5bbf54681e1573bbfabaa6aa5c95466605ca1a5"
     },
     {
-      "bytes": 123729,
+      "bytes": 123718,
       "mode": "100644",
       "path": "arcs_complete_outside_conic.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "1470688d3c1ba4458d4a878582ffebf638959f8576c2c9f4d1b4e0b047813042",
-      "source_blob": "3e7072c586ed336dc5d010c0adf3bd1ccaf8572b"
+      "sha256": "2ab4b28c89ff8a5c1a6f9441241b9091e55953e513f15248ce6e89d34fefa697",
+      "source_blob": "9e41809946caa9f51de950e502eb5f0b1e02d076"
     },
     {
       "bytes": 2684,
