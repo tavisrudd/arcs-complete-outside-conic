@@ -4,7 +4,7 @@
 
 ## Read the paper
 
-[**Open the paper (PDF) →**](arcs_complete_outside_conic.pdf)
+[**Open the paper (PDF) →**](arcs_complete_outside_conic.pdf) · [Visual companion (PDF)](visual_proof/guide.pdf)
 
 This repository contains the manuscript
 *Secant Defects with Prescribed Holes: Arcs, Caps, and Matching Designs*
@@ -44,6 +44,20 @@ package at commit
 which pins `finitegeom` at `a7665be6`, an ancestor of the commit above.
 The manuscript identifies the exact gates, theorem names, trust boundaries,
 and classical inputs. The Lean sources are not bundled here.
+
+## Visual companion
+
+Secant moments, prescribed holes, equality and stability for arcs. Read the [print guide](visual_proof/guide.pdf) or the [interactive edition](visual_proof/interactive.html). For offline use, download the interactive HTML file and open it in a browser. `make -C visual_proof check` verifies these files.
+
+[![Cover. Secant coverage and missed points in a finite projective plane.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
+
+[![Plate 1. Two counts give the secant incidence budget.](visual_proof/pages/page-2.png)](visual_proof/guide.pdf)
+
+[![Plate 2. First and second moments produce a nonnegative local defect.](visual_proof/pages/page-3.png)](visual_proof/guide.pdf)
+
+[![Plate 3. Equality turns disjoint secant pairs into concurrence cliques.](visual_proof/pages/page-4.png)](visual_proof/guide.pdf)
+
+[![Plate 4. Deleting secants at nonmaximum collisions is bounded by the defect.](visual_proof/pages/page-5.png)](visual_proof/guide.pdf)
 
 ## Contents
 

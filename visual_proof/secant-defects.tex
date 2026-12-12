@@ -1,0 +1,420 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}\usepackage{stix2}\usepackage{plex-mono}
+\usepackage{amsmath,booktabs,array,xcolor,tikz,hyperref,microtype,mathtools}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\definecolor{ink}{HTML}{282820}\definecolor{cobalt}{HTML}{254C87}\definecolor{vermilion}{HTML}{AD3D28}\definecolor{ochre}{HTML}{94712B}\definecolor{secondary}{HTML}{514F45}\definecolor{quiet}{HTML}{F0F0EF}
+\hypersetup{colorlinks=true,urlcolor=cobalt,linkcolor=cobalt,pdflang={en},
+ pdftitle={What a missed point costs},pdfauthor={Tavis Rudd},
+ pdfsubject={A visual guide to Secant Defects with Prescribed Holes: Arcs, Caps, and Matching Designs}}
+\pagestyle{empty}
+\newcommand{\mono}[1]{{\color{cobalt}\ttfamily\fontsize{9}{11}\selectfont #1}}
+\newcommand{\ruleline}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\atlasfooter}[1]{%
+ \href{https://github.com/tavisrudd/arcs-complete-outside-conic}{\mono{github.com/tavisrudd/arcs-complete-outside-conic}}%
+ \hfill\mono{#1}\par}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\emergencystretch}{1.5em}
+\color{ink}\newcommand{\F}{\mathbb F}\newcommand{\supp}{\operatorname{supp}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\wt}{\operatorname{wt}}\newcommand{\FD}{\operatorname{FD}}
+\newcommand{\header}[4]{\edef\platenumber{\number\numexpr#1\relax}%
+ \mono{VISUAL PROOF / #1 / #2}\par\vspace{8pt}
+ {\fontsize{22}{25}\selectfont #3\par}\vspace{4pt}
+ {\fontsize{12}{14}\selectfont #4\par}\vspace{11pt}\ruleline\vspace{13pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\fontsize{16}{18}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\capn}[1]{{\fontsize{9.5}{11.5}\selectfont\color{secondary}#1\par}}
+\newcommand{\leftcol}{\begin{minipage}[t]{.483\textwidth}\vspace{0pt}\raggedright}
+\newcommand{\rightcol}{\end{minipage}\hfill\begin{minipage}[t]{.483\textwidth}\vspace{0pt}\raggedright}
+\newcommand{\finishcols}{\end{minipage}}
+\newcommand{\take}[1]{\par\vfill\ruleline\vspace{10pt}
+ {\centering\fontsize{13}{16}\selectfont\bfseries #1\par}%
+ \vspace{15pt}\atlasfooter{\platenumber/4}}
+\tikzset{pt/.style={circle,fill=ink,inner sep=1.8pt},blue/.style={draw=cobalt,line width=1.25pt},gold/.style={draw=ochre,line width=1.25pt,dashed},red/.style={draw=vermilion,line width=1.15pt,densely dashed},arr/.style={-{Stealth[length=2.5mm]},draw=secondary,line width=.8pt},txt/.style={font=\small},vmark/.style={circle,draw=cobalt,fill=cobalt!8,inner sep=1.5pt,minimum size=9mm}}
+\newenvironment{atlasfigure}{\par\vspace{6pt}\centering}{\par\vspace{6pt}}
+\begin{document}\fontsize{10.5}{12.6}\selectfont
+\mono{VISUAL PROOF / SECANT MOMENTS}\par\vfill
+\begin{minipage}[c]{.466\textwidth}
+{\fontsize{36}{40}\selectfont\raggedright\hyphenpenalty=10000 What a missed\\point costs\par}\vspace{3mm}{\fontsize{15}{19}\selectfont A visual guide to the proof\par}\vspace{5mm}{\fontsize{13}{16}\selectfont\itshape Secant Defects with Prescribed Holes: Arcs, Caps, and Matching Designs\par}\vspace{7mm}\mono{Tavis Rudd's manuscript / December 2026}\par\vspace{9mm}{\large How much of the gap in a covering bound is forced by individual secant collisions?}
+\end{minipage}\hfill\begin{minipage}[c]{.50\textwidth}\centering
+\begin{tikzpicture}[scale=.9]\draw[secondary!22,step=1] (0,0) grid (10,10);\foreach \i in {0,2,4,6,8,10}{\node[below,font=\scriptsize] at (\i,0){\i};\node[left,font=\scriptsize] at (0,\i){\i};}\draw[secondary!30] (-.3,-2) rectangle (11.3,-1);\node[above] at (5,10.25){$[1:Y:Z]$};\node[left] at (-.3,-1.5){$X=0$};\draw[cobalt,fill=white,line width=.8pt] (0,0) circle[radius=2.5pt];
+\fill[secondary!40] (0,1) circle[radius=1.3pt];
+\fill[secondary!40] (0,2) circle[radius=1.3pt];
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (0,3){};
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (0,4){};
+\fill[secondary!40] (0,5) circle[radius=1.3pt];
+\fill[secondary!40] (0,6) circle[radius=1.3pt];
+\fill[secondary!40] (0,7) circle[radius=1.3pt];
+\fill[secondary!40] (0,8) circle[radius=1.3pt];
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (0,9){};
+\fill[secondary!40] (0,10) circle[radius=1.3pt];
+\fill[secondary!40] (1,0) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (1,1) circle[radius=2.5pt];
+\fill[secondary!40] (1,2) circle[radius=1.3pt];
+\fill[secondary!40] (1,3) circle[radius=1.3pt];
+\fill[secondary!40] (1,4) circle[radius=1.3pt];
+\fill[secondary!40] (1,5) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (1,6){};
+\node[rectangle,fill=ink,inner sep=2.3pt] at (1,7){};
+\fill[secondary!40] (1,8) circle[radius=1.3pt];
+\fill[secondary!40] (1,9) circle[radius=1.3pt];
+\fill[secondary!40] (1,10) circle[radius=1.3pt];
+\fill[secondary!40] (2,0) circle[radius=1.3pt];
+\fill[secondary!40] (2,1) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (2,2){};
+\fill[secondary!40] (2,3) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (2,4) circle[radius=2.5pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (2,5){};
+\fill[secondary!40] (2,6) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (2,7){};
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (2,8){};
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (2,9){};
+\fill[secondary!40] (2,10) circle[radius=1.3pt];
+\fill[secondary!40] (3,0) circle[radius=1.3pt];
+\fill[secondary!40] (3,1) circle[radius=1.3pt];
+\fill[secondary!40] (3,2) circle[radius=1.3pt];
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (3,3){};
+\fill[secondary!40] (3,4) circle[radius=1.3pt];
+\fill[secondary!40] (3,5) circle[radius=1.3pt];
+\fill[secondary!40] (3,6) circle[radius=1.3pt];
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (3,7){};
+\fill[secondary!40] (3,8) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (3,9) circle[radius=2.5pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (3,10){};
+\fill[secondary!40] (4,0) circle[radius=1.3pt];
+\fill[secondary!40] (4,1) circle[radius=1.3pt];
+\fill[secondary!40] (4,2) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (4,3){};
+\fill[secondary!40] (4,4) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (4,5) circle[radius=2.5pt];
+\fill[secondary!40] (4,6) circle[radius=1.3pt];
+\node[rectangle,fill=ink,inner sep=2.3pt] at (4,7){};
+\fill[secondary!40] (4,8) circle[radius=1.3pt];
+\fill[secondary!40] (4,9) circle[radius=1.3pt];
+\fill[secondary!40] (4,10) circle[radius=1.3pt];
+\fill[secondary!40] (5,0) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (5,1){};
+\fill[secondary!40] (5,2) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (5,3) circle[radius=2.5pt];
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (5,4){};
+\fill[secondary!40] (5,5) circle[radius=1.3pt];
+\fill[secondary!40] (5,6) circle[radius=1.3pt];
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (5,7){};
+\fill[secondary!40] (5,8) circle[radius=1.3pt];
+\fill[secondary!40] (5,9) circle[radius=1.3pt];
+\fill[secondary!40] (5,10) circle[radius=1.3pt];
+\fill[secondary!40] (6,0) circle[radius=1.3pt];
+\fill[secondary!40] (6,1) circle[radius=1.3pt];
+\fill[secondary!40] (6,2) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (6,3) circle[radius=2.5pt];
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (6,4){};
+\fill[secondary!40] (6,5) circle[radius=1.3pt];
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (6,6){};
+\fill[secondary!40] (6,7) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (6,8){};
+\fill[secondary!40] (6,9) circle[radius=1.3pt];
+\fill[secondary!40] (6,10) circle[radius=1.3pt];
+\fill[secondary!40] (7,0) circle[radius=1.3pt];
+\fill[secondary!40] (7,1) circle[radius=1.3pt];
+\fill[secondary!40] (7,2) circle[radius=1.3pt];
+\fill[secondary!40] (7,3) circle[radius=1.3pt];
+\fill[secondary!40] (7,4) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (7,5) circle[radius=2.5pt];
+\fill[secondary!40] (7,6) circle[radius=1.3pt];
+\fill[secondary!40] (7,7) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (7,8){};
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (7,9){};
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (7,10){};
+\fill[secondary!40] (8,0) circle[radius=1.3pt];
+\fill[secondary!40] (8,1) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (8,2){};
+\fill[secondary!40] (8,3) circle[radius=1.3pt];
+\fill[secondary!40] (8,4) circle[radius=1.3pt];
+\node[rectangle,fill=ink,inner sep=2.3pt] at (8,5){};
+\fill[secondary!40] (8,6) circle[radius=1.3pt];
+\fill[secondary!40] (8,7) circle[radius=1.3pt];
+\fill[secondary!40] (8,8) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (8,9) circle[radius=2.5pt];
+\fill[secondary!40] (8,10) circle[radius=1.3pt];
+\fill[secondary!40] (9,0) circle[radius=1.3pt];
+\node[rectangle,fill=ink,inner sep=2.3pt] at (9,1){};
+\fill[secondary!40] (9,2) circle[radius=1.3pt];
+\fill[secondary!40] (9,3) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (9,4) circle[radius=2.5pt];
+\fill[secondary!40] (9,5) circle[radius=1.3pt];
+\fill[secondary!40] (9,6) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (9,7){};
+\fill[secondary!40] (9,8) circle[radius=1.3pt];
+\fill[secondary!40] (9,9) circle[radius=1.3pt];
+\fill[secondary!40] (9,10) circle[radius=1.3pt];
+\node[rectangle,fill=ink,inner sep=2.3pt] at (10,0){};
+\draw[cobalt,fill=white,line width=.8pt] (10,1) circle[radius=2.5pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (10,2){};
+\fill[secondary!40] (10,3) circle[radius=1.3pt];
+\fill[secondary!40] (10,4) circle[radius=1.3pt];
+\fill[secondary!40] (10,5) circle[radius=1.3pt];
+\fill[secondary!40] (10,6) circle[radius=1.3pt];
+\fill[secondary!40] (10,7) circle[radius=1.3pt];
+\fill[secondary!40] (10,8) circle[radius=1.3pt];
+\fill[secondary!40] (10,9) circle[radius=1.3pt];
+\fill[secondary!40] (10,10) circle[radius=1.3pt];
+\fill[secondary!40] (0,-1.5) circle[radius=1.3pt];
+\fill[secondary!40] (1,-1.5) circle[radius=1.3pt];
+\fill[secondary!40] (2,-1.5) circle[radius=1.3pt];
+\fill[secondary!40] (3,-1.5) circle[radius=1.3pt];
+\node[rectangle,fill=ink,inner sep=2.3pt] at (4,-1.5){};
+\fill[secondary!40] (5,-1.5) circle[radius=1.3pt];
+\fill[secondary!40] (6,-1.5) circle[radius=1.3pt];
+\fill[secondary!40] (7,-1.5) circle[radius=1.3pt];
+\fill[secondary!40] (8,-1.5) circle[radius=1.3pt];
+\fill[secondary!40] (9,-1.5) circle[radius=1.3pt];
+\fill[secondary!40] (10,-1.5) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (11,-1.5) circle[radius=2.5pt];
+\end{tikzpicture}\par\vspace{4mm}\raggedright\capn{COVERAGE BY RESIDUES. Exact Clebsch example over the field of eleven elements. The open circles are the prescribed holes; distinct shapes show collision indices. The guide develops the universal identity and its equality and stability consequences.}\end{minipage}\par\vfill
+\ruleline\vspace{10pt}\atlasfooter{A visual guide in four plates}\newpage
+\header{01}{COVERAGE}{Every secant spends the same budget}{Prescribe the points allowed to remain uncovered; then count every secant incidence.}\leftcol
+\sub{An exact six-arc over $\F_{11}$}
+\begin{atlasfigure}\begin{tikzpicture}[x=.49cm,y=.43cm]\draw[secondary!22,step=1] (0,0) grid (10,10);\foreach \i in {0,2,4,6,8,10}{\node[below,font=\scriptsize] at (\i,0){\i};\node[left,font=\scriptsize] at (0,\i){\i};}\draw[secondary!30] (-.3,-2) rectangle (11.3,-1);\node[above] at (5,10.25){$[1:Y:Z]$};\node[left] at (-.3,-1.5){$X=0$};\draw[cobalt,fill=white,line width=.8pt] (0,0) circle[radius=2.5pt];
+\fill[secondary!40] (0,1) circle[radius=1.3pt];
+\fill[secondary!40] (0,2) circle[radius=1.3pt];
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (0,3){};
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (0,4){};
+\fill[secondary!40] (0,5) circle[radius=1.3pt];
+\fill[secondary!40] (0,6) circle[radius=1.3pt];
+\fill[secondary!40] (0,7) circle[radius=1.3pt];
+\fill[secondary!40] (0,8) circle[radius=1.3pt];
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (0,9){};
+\fill[secondary!40] (0,10) circle[radius=1.3pt];
+\fill[secondary!40] (1,0) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (1,1) circle[radius=2.5pt];
+\fill[secondary!40] (1,2) circle[radius=1.3pt];
+\fill[secondary!40] (1,3) circle[radius=1.3pt];
+\fill[secondary!40] (1,4) circle[radius=1.3pt];
+\fill[secondary!40] (1,5) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (1,6){};
+\node[rectangle,fill=ink,inner sep=2.3pt] at (1,7){};
+\fill[secondary!40] (1,8) circle[radius=1.3pt];
+\fill[secondary!40] (1,9) circle[radius=1.3pt];
+\fill[secondary!40] (1,10) circle[radius=1.3pt];
+\fill[secondary!40] (2,0) circle[radius=1.3pt];
+\fill[secondary!40] (2,1) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (2,2){};
+\fill[secondary!40] (2,3) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (2,4) circle[radius=2.5pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (2,5){};
+\fill[secondary!40] (2,6) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (2,7){};
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (2,8){};
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (2,9){};
+\fill[secondary!40] (2,10) circle[radius=1.3pt];
+\fill[secondary!40] (3,0) circle[radius=1.3pt];
+\fill[secondary!40] (3,1) circle[radius=1.3pt];
+\fill[secondary!40] (3,2) circle[radius=1.3pt];
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (3,3){};
+\fill[secondary!40] (3,4) circle[radius=1.3pt];
+\fill[secondary!40] (3,5) circle[radius=1.3pt];
+\fill[secondary!40] (3,6) circle[radius=1.3pt];
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (3,7){};
+\fill[secondary!40] (3,8) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (3,9) circle[radius=2.5pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (3,10){};
+\fill[secondary!40] (4,0) circle[radius=1.3pt];
+\fill[secondary!40] (4,1) circle[radius=1.3pt];
+\fill[secondary!40] (4,2) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (4,3){};
+\fill[secondary!40] (4,4) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (4,5) circle[radius=2.5pt];
+\fill[secondary!40] (4,6) circle[radius=1.3pt];
+\node[rectangle,fill=ink,inner sep=2.3pt] at (4,7){};
+\fill[secondary!40] (4,8) circle[radius=1.3pt];
+\fill[secondary!40] (4,9) circle[radius=1.3pt];
+\fill[secondary!40] (4,10) circle[radius=1.3pt];
+\fill[secondary!40] (5,0) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (5,1){};
+\fill[secondary!40] (5,2) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (5,3) circle[radius=2.5pt];
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (5,4){};
+\fill[secondary!40] (5,5) circle[radius=1.3pt];
+\fill[secondary!40] (5,6) circle[radius=1.3pt];
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (5,7){};
+\fill[secondary!40] (5,8) circle[radius=1.3pt];
+\fill[secondary!40] (5,9) circle[radius=1.3pt];
+\fill[secondary!40] (5,10) circle[radius=1.3pt];
+\fill[secondary!40] (6,0) circle[radius=1.3pt];
+\fill[secondary!40] (6,1) circle[radius=1.3pt];
+\fill[secondary!40] (6,2) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (6,3) circle[radius=2.5pt];
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (6,4){};
+\fill[secondary!40] (6,5) circle[radius=1.3pt];
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (6,6){};
+\fill[secondary!40] (6,7) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (6,8){};
+\fill[secondary!40] (6,9) circle[radius=1.3pt];
+\fill[secondary!40] (6,10) circle[radius=1.3pt];
+\fill[secondary!40] (7,0) circle[radius=1.3pt];
+\fill[secondary!40] (7,1) circle[radius=1.3pt];
+\fill[secondary!40] (7,2) circle[radius=1.3pt];
+\fill[secondary!40] (7,3) circle[radius=1.3pt];
+\fill[secondary!40] (7,4) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (7,5) circle[radius=2.5pt];
+\fill[secondary!40] (7,6) circle[radius=1.3pt];
+\fill[secondary!40] (7,7) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (7,8){};
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (7,9){};
+\node[rectangle,fill=ochre,inner sep=1.8pt] at (7,10){};
+\fill[secondary!40] (8,0) circle[radius=1.3pt];
+\fill[secondary!40] (8,1) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (8,2){};
+\fill[secondary!40] (8,3) circle[radius=1.3pt];
+\fill[secondary!40] (8,4) circle[radius=1.3pt];
+\node[rectangle,fill=ink,inner sep=2.3pt] at (8,5){};
+\fill[secondary!40] (8,6) circle[radius=1.3pt];
+\fill[secondary!40] (8,7) circle[radius=1.3pt];
+\fill[secondary!40] (8,8) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (8,9) circle[radius=2.5pt];
+\fill[secondary!40] (8,10) circle[radius=1.3pt];
+\fill[secondary!40] (9,0) circle[radius=1.3pt];
+\node[rectangle,fill=ink,inner sep=2.3pt] at (9,1){};
+\fill[secondary!40] (9,2) circle[radius=1.3pt];
+\fill[secondary!40] (9,3) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (9,4) circle[radius=2.5pt];
+\fill[secondary!40] (9,5) circle[radius=1.3pt];
+\fill[secondary!40] (9,6) circle[radius=1.3pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (9,7){};
+\fill[secondary!40] (9,8) circle[radius=1.3pt];
+\fill[secondary!40] (9,9) circle[radius=1.3pt];
+\fill[secondary!40] (9,10) circle[radius=1.3pt];
+\node[rectangle,fill=ink,inner sep=2.3pt] at (10,0){};
+\draw[cobalt,fill=white,line width=.8pt] (10,1) circle[radius=2.5pt];
+\node[diamond,fill=vermilion,inner sep=1.8pt] at (10,2){};
+\fill[secondary!40] (10,3) circle[radius=1.3pt];
+\fill[secondary!40] (10,4) circle[radius=1.3pt];
+\fill[secondary!40] (10,5) circle[radius=1.3pt];
+\fill[secondary!40] (10,6) circle[radius=1.3pt];
+\fill[secondary!40] (10,7) circle[radius=1.3pt];
+\fill[secondary!40] (10,8) circle[radius=1.3pt];
+\fill[secondary!40] (10,9) circle[radius=1.3pt];
+\fill[secondary!40] (10,10) circle[radius=1.3pt];
+\fill[secondary!40] (0,-1.5) circle[radius=1.3pt];
+\fill[secondary!40] (1,-1.5) circle[radius=1.3pt];
+\fill[secondary!40] (2,-1.5) circle[radius=1.3pt];
+\fill[secondary!40] (3,-1.5) circle[radius=1.3pt];
+\node[rectangle,fill=ink,inner sep=2.3pt] at (4,-1.5){};
+\fill[secondary!40] (5,-1.5) circle[radius=1.3pt];
+\fill[secondary!40] (6,-1.5) circle[radius=1.3pt];
+\fill[secondary!40] (7,-1.5) circle[radius=1.3pt];
+\fill[secondary!40] (8,-1.5) circle[radius=1.3pt];
+\fill[secondary!40] (9,-1.5) circle[radius=1.3pt];
+\fill[secondary!40] (10,-1.5) circle[radius=1.3pt];
+\draw[cobalt,fill=white,line width=.8pt] (11,-1.5) circle[radius=2.5pt];
+\end{tikzpicture}\end{atlasfigure}
+\capn{Exact residue plot of the Clebsch six-arc from the earlier companion. Dark squares: arc (6); open circles: prescribed conic holes (12); grey dots: index one (90); red diamonds: index two (15); ochre squares: index three (10). The strip contains the twelve points at infinity. Residue positions do not encode Euclidean incidence.}
+Choose the conic $XZ=Y^2$ as $\mathcal H$. Every point outside the six-arc and the conic is covered. This arc is complete relative to $\mathcal H$, but it will turn out to have positive defect. Completion alone does not force the equality structure.
+
+\rightcol
+\sub{Two counts for an arbitrary projective plane}
+Let $A$ be a $k$-arc in a plane of order $q$; no three of its points are collinear. A secant contains two arc points and $q-1$ others. At an off-arc point $x$ let $r(x)$ be the number of secants through it. Distinct secants through $x$ have disjoint endpoint pairs, so $r(x)\le m=\lfloor k/2\rfloor$.
+\begin{atlasfigure}\begin{tikzpicture}[x=1cm,y=.85cm]
+\draw[blue] (0,1.5)--(5.8,1.5);\foreach \x in {0,5.8}{\node[pt] at (\x,1.5){};}\foreach \x in {1,2,3,4,5}{\fill[ochre] (\x,1.5) circle(2pt);}\node[above] at (2.9,1.7){$q-1$ off-arc points};\node[below] at (2.9,1.25){one secant};
+\foreach \a in {0,60,120}{\draw[blue] (\a+180:1.35)++(3,-1.5)--++(\a:2.7);\node[pt] at ($(3,-1.5)+(\a:1.35)$){};\node[pt] at ($(3,-1.5)+(\a+180:1.35)$){};}\node[vmark,minimum size=5mm] at (3,-1.5){};\node[right] at (4.6,-1.5){$r(x)=3$};\end{tikzpicture}\end{atlasfigure}
+Count incidences, first by secant and then by off-arc point:
+\[
+\sum_{x\notin A}r(x)=\binom{k}{2}(q-1).
+\]
+For two distinct secants to meet off $A$, their four endpoints must be distinct. Each four-set has three pairings, each of which gives exactly one intersecting secant pair. Hence
+\[
+\sum_{x\notin A}\binom{r(x)}2=3\binom{k}{4}.
+\]
+These identities use only projective-plane incidence, not coordinates or a conic.
+
+\finishcols\take{The two moments count incidences and collisions, independently of the shape of the prescribed holes.}
+\newpage
+\header{02}{LOCAL DEFECT}{The missing coverage has a shape}{Subtract the second moment with exactly the coefficient that makes the endpoint cases sharp.}\leftcol
+\sub{One occupied required point}
+Write $N=\binom k2$, $\mathcal X_{\mathcal H}=\{x\notin A\cup\mathcal H:r(x)>0\}$ and $I_{\mathcal H}=\sum_{y\in\mathcal H}r(y)$. Subtract the collision and hole costs from the incidence budget:
+\[
+\Delta_{\mathcal H}=N(q-1)-\frac6m\binom k4-\frac{I_{\mathcal H}}m-|\mathcal X_{\mathcal H}|.
+\]
+At a covered required point, subtract one for occupation and two tokens per pair, after multiplying the budget by $m$. The remainder factors as an area:
+\[
+m(r-1)-2\binom r2=(r-1)(m-r).
+\]
+\begin{atlasfigure}\begin{tikzpicture}[x=.75cm,y=.75cm]
+
+\fill[cobalt!18] (0,0) rectangle (3,2);\draw[cobalt,step=1] (0,0) grid (3,2);\draw[blue] (0,0) rectangle (3,2);\node[above] at (1.5,2){$m-r$};\node[left] at (0,1){$r-1$};\node[right,align=left] at (5.3,1){$m=6,\ r=3$\\defect $=6$};\end{tikzpicture}\end{atlasfigure}
+\capn{The rectangle has integer side lengths. A zero area occurs at $r=1$ or $r=m$, never at an intermediate positive index.}
+An uncovered required point contributes zero to both moments and is not in $\mathcal X_{\mathcal H}$. It contributes no term to this identity.
+
+\rightcol
+\sub{One allowed hole}
+An incidence spent on an allowed hole uses budget but does not occupy a required point. The corresponding calculation is
+\[
+(m-1)r-2\binom r2=r(m-r).
+\]
+\begin{atlasfigure}\begin{tikzpicture}[x=.75cm,y=.75cm]\fill[ochre!16] (0,0) rectangle (3,3);\draw[ochre,step=1] (0,0) grid (3,3);\draw[gold] (0,0) rectangle (3,3);\node[above] at (1.5,3){$m-r$};\node[left] at (0,1.5){$r$};\node[right,align=left] at (3.5,1.5){$m=6,\ r=3$\\defect $=9$};\end{tikzpicture}\end{atlasfigure}
+Sum the two local remainders. Substituting both moments from plate 1 gives the exact identity
+\begin{align*}
+m\Delta_{\mathcal H}={}&\sum_{x\in\mathcal X_{\mathcal H}}(r(x)-1)(m-r(x))\\
+&+\sum_{y\in\mathcal H}r(y)(m-r(y)).
+\end{align*}
+Both factors of each term are nonnegative. For the Clebsch plot, $m=3$; the only positive contributions are the fifteen index-two points outside the conic, each of area one. Hence $3\Delta_{\mathcal H}=15$ and $\Delta_{\mathcal H}=5$.
+
+For $|\mathcal H|=q+1$ and relative completeness, $|\mathcal X_{\mathcal H}|=q^2-k$. Dropping the nonnegative defect gives the paper's counting ceiling; no conic geometry has entered yet.
+
+\finishcols\take{A global coverage inequality is the sum of exact nonnegative local areas.}
+\newpage
+\header{03}{EQUALITY}{At equality every collision is maximal}{The same geometry decomposes a Kneser graph into concurrence cliques.}\leftcol
+\sub{A collision is an edge of a Kneser graph}
+Label the secants by the edges of $K_k$. Two secants with disjoint endpoint pairs meet in a unique off-arc point. These pairs are the edges of $KG(k,2)$. All secants through one point are a matching, and all their pairs form one clique in the Kneser graph.
+\begin{atlasfigure}\begin{tikzpicture}[x=.85cm,y=.85cm]
+\foreach \i in {0,...,5}{\node[pt,label={\i*60+90:$\i$}] (v\i) at (\i*60+90:1.5){};}
+\draw[blue] (v0)--(v3);\draw[blue] (v1)--(v4);\draw[blue] (v2)--(v5);\fill[ochre] (0,0) circle(3pt);\node[below=5pt] at (0,-1.7){three secants at $x$};
+\draw[arr] (2.1,0)--(3.6,0);\foreach \a/\b/\lab in {90/0/{03},210/1/{14},330/2/{25}}{\node[vmark] (k\b) at ($(5.5,0)+(\a:1.2)$){$\lab$};}\draw[blue] (k0)--(k1)--(k2)--cycle;\node[below=5pt] at (5.5,-1.7){one $K_3$};\end{tikzpicture}\end{atlasfigure}
+\capn{Incidence schematic. Vertices of the triangle on the right are secants, not points of the original arc.}
+Every Kneser edge appears in exactly one concurrence clique. There is no overlap between their edge sets, although cliques can share vertices. This decomposition holds before imposing any equality or choosing $\mathcal H$.
+
+\rightcol
+\sub{Zero defect forces the whole design}
+From plate 2, $\Delta_{\mathcal H}=0$ gives $r\in\{1,m\}$ at covered required points and $r\in\{0,m\}$ on the holes. Thus every point with $r\ge2$ supplies a maximum matching.
+\begin{atlasfigure}\begin{tikzpicture}[x=.9cm,y=.85cm]
+\foreach \i in {0,...,5}{\node[pt] (a\i) at (\i*60+90:1.25){};}
+\draw[blue] (a0)--(a1);\draw[blue] (a2)--(a3);\draw[blue] (a4)--(a5);\node[below] at (0,-1.6){maximum matching};
+\draw[arr] (1.7,0)--(3.2,0);\foreach \a/\i/\l in {90/0/{01},210/1/{23},330/2/{45}}{\node[vmark] (b\i) at ($(5.1,0)+(\a:1.2)$){$\l$};}\draw[blue] (b0)--(b1)--(b2)--cycle;\node[below] at (5.1,-1.6){each pair used once};\end{tikzpicture}\end{atlasfigure}
+The resulting family is a simple $\operatorname{MATCH}(k,m,1)$ design: any disjoint pair of edges lies in exactly one maximum matching. A repeated matching would repeat a Kneser edge. If $Z$ is the set of points of index $m$, double counting yields
+\[
+ |Z|\binom m2=3\binom k4,\qquad
+ |Z\cap\ell|=\frac{\binom{k-2}{2}}{m-1}
+\]
+for each secant $\ell$. The second formula counts its disjoint partner secants, $m-1$ at a time. These equalities constrain a possible zero-defect arc even before imposing realizability in a projective plane.
+
+\finishcols\take{Equality converts every concurrence into a block of a maximum-matching design.}
+\newpage
+\header{04}{STABILITY}{Remove a few secants, not the whole geometry}{The defect pays for deleting all nonmaximum collisions.}\leftcol
+\sub{The local deletion move}
+At a bad concurrence of index $2\le r<m$, its clique in $KG(k,2)$ has $r$ vertices. Keep one secant and mark the other $r-1$ for deletion. No Kneser edge of the bad clique survives.
+\begin{atlasfigure}\begin{tikzpicture}[x=1cm,y=.88cm]
+\foreach \i in {0,...,4}{\node[vmark] (a\i) at (90+72*\i:1.45){$e_{\i}$};}\foreach \i in {0,...,3}{\pgfmathtruncatemacro{\j}{\i+1}\foreach \k in {\j,...,4}{\draw[secondary!60] (a\i)--(a\k);}}
+\foreach \i in {1,...,4}{\draw[vermilion,line width=1.3pt] ($(a\i.center)+(-.28,-.28)$)--($(a\i.center)+(.28,.28)$);}
+\draw[arr] (2,0)--(3.8,0);\node[vmark] at (5.4,0){$e_0$};\node[below] at (0,-1.9){$r-1$ marks};\node[below] at (5.4,-.5){no pair remains};\end{tikzpicture}\end{atlasfigure}
+\capn{Schematic of a bad clique with $r=5$. Marking vertices removes secants, not arc points.}
+The number of marks is $r-1$. Because $m-r\ge1$, the local required-point defect is at least $r-1$; the hole defect is at least as large. Summing pays for every mark. If a secant is marked several times, delete it only once.
+\[
+|D|\le m\Delta_{\mathcal H}.
+\]
+
+\rightcol
+\sub{From local moves to a global estimate}
+Let $G_{\mathrm{bad}}$ consist of the Kneser edges in nonmaximum concurrence cliques. The union $D$ of marked secants is a vertex cover of this graph. Thus two remaining secants with disjoint endpoints cannot meet at a bad centre.
+\begin{atlasfigure}\begin{tikzpicture}[x=.9cm,y=.8cm]
+\foreach \x/\y/\n in {0/0/a,2/1/b,4/0/c,1/-1/d,3/-1/e,6/0/f}{\node[vmark] (\n) at (\x,\y){$\n$};}\draw[red] (a)--(b)--(d)--(a);\draw[red] (b)--(c)--(e)--(b);\draw[blue] (c)--(f);\draw[vermilion,line width=1.2pt] ($(b.center)+(-.3,-.3)$)--($(b.center)+(.3,.3)$);\draw[vermilion,line width=1.2pt] ($(d.center)+(-.3,-.3)$)--($(d.center)+(.3,.3)$);\draw[vermilion,line width=1.2pt] ($(e.center)+(-.3,-.3)$)--($(e.center)+(.3,.3)$);\node[below] at (3,-1.7){a shared marked secant is deleted once};\end{tikzpicture}\end{atlasfigure}
+\capn{Schematic bad cliques (dashed) sharing a secant. The solid edge represents a collision that need not be removed.}
+There is also an edge bound. For a bad centre,
+\[
+\binom r2\le\frac{m-1}{2}(r-1)(m-r).
+\]
+The cliques are edge-disjoint, so summing proves
+\[
+ |E(G_{\mathrm{bad}})|\le \frac{m(m-1)}2\Delta_{\mathcal H}.
+\]
+These are the paper's deletion and edge stability statements. They assert a controlled removal of bad pairs, not that the remaining configuration extends to a zero-defect design. The later conic-specific classifications and the numerical bound $k\ge\sqrt{2q}+3/2-8/\sqrt{2q}$ for $q+1$ prescribed holes require further arguments in the manuscript.
+
+\finishcols\take{The local defect controls how many secants must be removed to eliminate nonmaximum collisions.}
+\end{document}

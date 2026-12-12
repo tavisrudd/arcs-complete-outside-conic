@@ -1,5 +1,5 @@
 {
-  "content_sha256": "764ded96679d166080ae3445c5981ccab4add0682d93698cc26c937739b36911",
+  "content_sha256": "0e7b2388c438e78a1eb1b57a6cbcdced1fdba5f566061980c8c3ec55bafcef68",
   "excluded_path_count": 123,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -35,17 +35,17 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "80babaaf459d1cef1a62d7d37d11f78e3084f9d96b35a71458c09082e309f2d6",
+      "sha256": "66213f8dcac793e87a6a99fff30bac8a32947a3c1500609f3ce3768267766db2",
       "source_blob": null
     },
     {
-      "bytes": 6397,
+      "bytes": 7424,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "15390774708329cbac037237eea146a7092693892404cfeba6ea7a73a0a305c5",
-      "source_blob": "3748443a993d905b8abc3fd99e42ddd1332c1fc3"
+      "sha256": "fdc84212d577d6f459b0781ace5c45a2c11b9d2e29fc6fda8305f9b7d9986da9",
+      "source_blob": "88026800a927cca0b46ee4ed300bd1033e945bbd"
     },
     {
       "bytes": 259030,
@@ -235,6 +235,96 @@
       "role": "support",
       "sha256": "f0a7918605c42acc350f28a285632ce564bc3a8b5fc998650eaf843e7d345471",
       "source_blob": "f4a1ffec179f0ab28cf367622a27a8535a24f57e"
+    },
+    {
+      "bytes": 361,
+      "mode": "100644",
+      "path": "visual_proof/Makefile",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "ae181911c29b1fe837cd336e1fd7ac9ed1fb335f073f1028f2aa545a488352b2",
+      "source_blob": "4c34874a3417c7d17d9294a6e56bde3cd6744d73"
+    },
+    {
+      "bytes": 2397,
+      "mode": "100644",
+      "path": "visual_proof/build.py",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "a719b54c389e20f33325102208bbee792982bf022150c66ceb7a9b97fcc5b35b",
+      "source_blob": "2d3e4c62f28dd1f5e402eb59187694dd930be42f"
+    },
+    {
+      "bytes": 711591,
+      "mode": "100644",
+      "path": "visual_proof/guide.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "91d2a6eb43030addc812eb4d58b69ef3754f3dd60371c498639b9c7de7891bd1",
+      "source_blob": "555f5bbf83bc6e386c6ec5ad7c2efe89801935f3"
+    },
+    {
+      "bytes": 20649,
+      "mode": "100644",
+      "path": "visual_proof/interactive.html",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "776c69df5e4454be8a5bf30c552a5ac68fc7c0346fde3fd12e2a761836abccbf",
+      "source_blob": "bee79bedaf7dae0798cb799f50239d7e2eedaa03"
+    },
+    {
+      "bytes": 173931,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-1.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "f916130c84612a14547bd3f506d8db09a94866eb264efd96f15ee968f3a88862",
+      "source_blob": "3f8cc3825e9558a258de1830609eb0b3d0631f43"
+    },
+    {
+      "bytes": 329551,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-2.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "6e2af48e399f669b4aeb7174c6ecf9ebc802431d2f234e39b9a123021ca41086",
+      "source_blob": "d4745a98904f18bed6a080e16a17353e0434bf07"
+    },
+    {
+      "bytes": 303105,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-3.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "10cb88720285e94dce4acf6abfc44932b2bf40ae95abaf4d6124f9975390211a",
+      "source_blob": "86d336c44edb0e43e81ca34edeaab6e94b89ea27"
+    },
+    {
+      "bytes": 329235,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-4.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "4c57fc7240c73f608529133f3239b560515741492c7eecb9843c23fa1eec9e10",
+      "source_blob": "5bc5540c89b38e7af3318fc645e7d5c21f363a2a"
+    },
+    {
+      "bytes": 345425,
+      "mode": "100644",
+      "path": "visual_proof/pages/page-5.png",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "a71bff00645e77e500c57e3bd6d01b850226af42aaa0f97f107be6ab8431da91",
+      "source_blob": "d848c012d5524af6f2247d4e117849184c3a3b8a"
+    },
+    {
+      "bytes": 28750,
+      "mode": "100644",
+      "path": "visual_proof/secant-defects.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "16b28f21d2b4ce27c28cea780087ad7b070fe6063c2b9dc1b48bc37d977092f2",
+      "source_blob": "d81f2e4083c15dbc7d0142b3e2073592d713042b"
     }
   ],
   "github": "tavisrudd/arcs-complete-outside-conic",
