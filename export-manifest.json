@@ -1,5 +1,5 @@
 {
-  "content_sha256": "f9ba2816f7008dd4cd12b5d090ecbdd677876bf29050c8526c6a181c1c2b60ad",
+  "content_sha256": "598ddbcef6c8315085a219eefcbe521cb87f6b6378cfcebfc669f46171d5c887",
   "excluded_path_count": 123,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -35,7 +35,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "0499fdddc6872aafc6a8cf06d0881960278b528cb8e8862b0bad43160080efd8",
+      "sha256": "8be45c53cab0a752e8d40647c025d31b5cd29a423af6665a4e484cd00bec237d",
       "source_blob": null
     },
     {
@@ -237,58 +237,58 @@
       "source_blob": "f4a1ffec179f0ab28cf367622a27a8535a24f57e"
     },
     {
-      "bytes": 711591,
+      "bytes": 712754,
       "mode": "100644",
       "path": "visual_proof/guide.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "91d2a6eb43030addc812eb4d58b69ef3754f3dd60371c498639b9c7de7891bd1",
-      "source_blob": "555f5bbf83bc6e386c6ec5ad7c2efe89801935f3"
+      "sha256": "fec0aa017e87fcfc2e95c25c84cf0ba55d75888d67ccf2e7a23a464b1c375cf5",
+      "source_blob": "b1cc3ed6ea98e53d5bd02a4441a26867de0a2b19"
     },
     {
-      "bytes": 173931,
+      "bytes": 173095,
       "mode": "100644",
       "path": "visual_proof/pages/page-1.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "f916130c84612a14547bd3f506d8db09a94866eb264efd96f15ee968f3a88862",
-      "source_blob": "3f8cc3825e9558a258de1830609eb0b3d0631f43"
+      "sha256": "2d3cf66503b9fb3487b193c1a4211f01597d72eedaa82d967a8a09f61606eea3",
+      "source_blob": "22661621b96f429fff759f8d3f0686011478de56"
     },
     {
-      "bytes": 329551,
+      "bytes": 346385,
       "mode": "100644",
       "path": "visual_proof/pages/page-2.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "6e2af48e399f669b4aeb7174c6ecf9ebc802431d2f234e39b9a123021ca41086",
-      "source_blob": "d4745a98904f18bed6a080e16a17353e0434bf07"
+      "sha256": "3f377cfc811e144881912b0927fad8442b3dfc88e5f7be7ff9885c683766c501",
+      "source_blob": "293eabdb9aaec51bde9f494562ce5c9291315e53"
     },
     {
-      "bytes": 303105,
+      "bytes": 308916,
       "mode": "100644",
       "path": "visual_proof/pages/page-3.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "10cb88720285e94dce4acf6abfc44932b2bf40ae95abaf4d6124f9975390211a",
-      "source_blob": "86d336c44edb0e43e81ca34edeaab6e94b89ea27"
+      "sha256": "0f51489b33cda96f99cf032321a72bbdd865661beef7f40c938183c7df7cba25",
+      "source_blob": "51682795baf29e738bb6fe87a79e7bf15a833337"
     },
     {
-      "bytes": 329235,
+      "bytes": 337499,
       "mode": "100644",
       "path": "visual_proof/pages/page-4.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "4c57fc7240c73f608529133f3239b560515741492c7eecb9843c23fa1eec9e10",
-      "source_blob": "5bc5540c89b38e7af3318fc645e7d5c21f363a2a"
+      "sha256": "94b5cfacb97e1af888f6370ced51814db531b7957e0a729e3d3d0caef929edce",
+      "source_blob": "43b74f8db12331627e79aabb5385006b366c4406"
     },
     {
-      "bytes": 345425,
+      "bytes": 358668,
       "mode": "100644",
       "path": "visual_proof/pages/page-5.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "a71bff00645e77e500c57e3bd6d01b850226af42aaa0f97f107be6ab8431da91",
-      "source_blob": "d848c012d5524af6f2247d4e117849184c3a3b8a"
+      "sha256": "2f31d72c606f3c1c94e5f4e06de7581432bddb380ce9d3dfe581133523ce3c74",
+      "source_blob": "957303ada994c917fc487cffb6b4e2a8dc1f6a79"
     }
   ],
   "github": "tavisrudd/arcs-complete-outside-conic",
