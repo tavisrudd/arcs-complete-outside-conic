@@ -47,7 +47,7 @@ and classical inputs. The Lean sources are not bundled here.
 
 ## Visual companion
 
-Secant moments, prescribed holes, equality and stability for arcs. Read the [print guide](visual_proof/guide.pdf) or the [interactive edition](visual_proof/interactive.html). For offline use, download the interactive HTML file and open it in a browser. `make -C visual_proof check` verifies these files.
+Secant moments, prescribed holes, equality and stability for arcs. Read the [print guide](visual_proof/guide.pdf).
 
 [![Cover. Secant coverage and missed points in a finite projective plane.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
 
