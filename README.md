@@ -4,7 +4,7 @@
 
 ## Read the paper
 
-[**Open the paper (PDF) →**](arcs_complete_outside_conic.pdf) · [Visual companion (PDF)](visual_proof/guide.pdf)
+[**Open the paper (PDF) →**](https://tavisrudd.github.io/arcs-complete-outside-conic/arcs_complete_outside_conic.pdf) · [Visual companion (PDF)](https://tavisrudd.github.io/arcs-complete-outside-conic/visual_proof/guide.pdf)
 
 This repository contains the manuscript
 *Secant Defects with Prescribed Holes: Arcs, Caps, and Matching Designs*
@@ -47,16 +47,16 @@ and classical inputs. The Lean sources are not bundled here.
 
 ## Visual companion
 
-Secant moments, prescribed holes, equality and stability for arcs. Read the [print guide](visual_proof/guide.pdf).
+Secant moments, prescribed holes, equality and stability for arcs. Read the [print guide](https://tavisrudd.github.io/arcs-complete-outside-conic/visual_proof/guide.pdf).
 
-[![Cover. Secant coverage and missed points in a finite projective plane.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
+[![Cover. Secant coverage and missed points in a finite projective plane.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/arcs-complete-outside-conic/visual_proof/guide.pdf)
 
 <p>
 <a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
-<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="150" alt="Go to proof plate 1"></a>
-<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="150" alt="Go to proof plate 2"></a>
-<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="150" alt="Go to proof plate 3"></a>
-<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="150" alt="Go to proof plate 4"></a>
+<a href="https://tavisrudd.github.io/arcs-complete-outside-conic/visual_proof/guide.pdf#page=2"><img src="visual_proof/pages/page-2.png" width="150" alt="Go to proof plate 1"></a>
+<a href="https://tavisrudd.github.io/arcs-complete-outside-conic/visual_proof/guide.pdf#page=3"><img src="visual_proof/pages/page-3.png" width="150" alt="Go to proof plate 2"></a>
+<a href="https://tavisrudd.github.io/arcs-complete-outside-conic/visual_proof/guide.pdf#page=4"><img src="visual_proof/pages/page-4.png" width="150" alt="Go to proof plate 3"></a>
+<a href="https://tavisrudd.github.io/arcs-complete-outside-conic/visual_proof/guide.pdf#page=5"><img src="visual_proof/pages/page-5.png" width="150" alt="Go to proof plate 4"></a>
 </p>
 
 <details>
@@ -64,19 +64,19 @@ Secant moments, prescribed holes, equality and stability for arcs. Read the [pri
 
 <a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 1. Two counts give the secant incidence budget.](visual_proof/pages/page-2.png)](visual_proof/guide.pdf)
+[![Plate 1. Two counts give the secant incidence budget.](visual_proof/pages/page-2.png)](https://tavisrudd.github.io/arcs-complete-outside-conic/visual_proof/guide.pdf#page=2)
 
 <a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 2. First and second moments produce a nonnegative local defect.](visual_proof/pages/page-3.png)](visual_proof/guide.pdf)
+[![Plate 2. First and second moments produce a nonnegative local defect.](visual_proof/pages/page-3.png)](https://tavisrudd.github.io/arcs-complete-outside-conic/visual_proof/guide.pdf#page=3)
 
 <a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 3. Equality turns disjoint secant pairs into concurrence cliques.](visual_proof/pages/page-4.png)](visual_proof/guide.pdf)
+[![Plate 3. Equality turns disjoint secant pairs into concurrence cliques.](visual_proof/pages/page-4.png)](https://tavisrudd.github.io/arcs-complete-outside-conic/visual_proof/guide.pdf#page=4)
 
 <a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 4. Deleting secants at nonmaximum collisions is bounded by the defect.](visual_proof/pages/page-5.png)](visual_proof/guide.pdf)
+[![Plate 4. Deleting secants at nonmaximum collisions is bounded by the defect.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/arcs-complete-outside-conic/visual_proof/guide.pdf#page=5)
 
 </details>
 
