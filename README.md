@@ -34,8 +34,9 @@ below.
 The Lean formalization is distributed in
 [`tavisrudd/finitegeom`](https://github.com/tavisrudd/finitegeom). The archived
 [0.2.0 release](https://github.com/tavisrudd/finitegeom/tree/v0.2.0)
-precedes the matching-packing/small-odd supplement at commit
-[`575cf3e`](https://github.com/tavisrudd/finitegeom/commit/575cf3e991168fb96eb24c318263c5d0552aa531).
+precedes the matching-packing/small-odd supplement and the formal proof of the
+discrete defect gap, both contained in commit
+[`3e99b12`](https://github.com/tavisrudd/finitegeom/commit/3e99b129b4dafe4af7addb69fd05eb7f5119f200).
 The generated exhaustive order-16 proof is in the separately pinned
 [`finitegeom-q16-certificates`](https://github.com/tavisrudd/finitegeom-q16-certificates)
 package at commit

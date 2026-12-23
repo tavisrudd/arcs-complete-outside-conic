@@ -1,0 +1,1571 @@
+% Scoped symbol definitions for the Reader. The printed paper does not read this file.
+
+% --- paper-start ---
+\ReaderSymbol{paper-start}{A}
+  {Arc}{Point set}
+  {An arc of a finite projective plane: no three of its points are collinear. The paper also treats caps of projective spaces.}
+  {}
+  {def:relative}
+\ReaderSymbol{paper-start}{q}
+  {Order}{Integer}
+  {The order of the projective plane, or the size of the finite field.}
+  {}
+  {thm:main}
+\ReaderSymbol{paper-start}{\cH}
+  {Prescribed holes}{Point set}
+  {Points, disjoint from the arc, that the secants are allowed to leave uncovered.}
+  {}
+  {thm:main}
+\ReaderSymbol{paper-start}{\cC}
+  {Conic}{Nonsingular conic}
+  {A nonsingular conic of $\PG(2,q)$, used as the set of holes.}
+  {}
+  {def:relative}
+\ReaderSymbol{paper-start}{\PG}
+  {Projective space}{Geometry}
+  {$\PG(n,q)$ is the projective space of dimension $n$ over the field with $q$ elements.}
+  {}
+  {def:relative}
+\ReaderSymbol{paper-start}{\rhoC}
+  {Smallest conic-complete arc}{Integer function}
+  {$\rhoC(q)$ is the least size of an arc complete outside a nonsingular conic.}
+  {}
+  {def:relative}
+\ReaderSymbol{paper-start}{k}
+  {Arc size}{Integer}
+  {The number of points of the arc or cap.}
+  {}
+  {thm:main}
+\ReaderSymbol{paper-start}{n}
+  {Dimension}{Integer}
+  {The dimension of the projective space containing a cap.}
+  {}
+  {thm:cap-defect-identity}
+\ReaderSymbol{paper-start}{o}
+  {Smaller order}{Asymptotic notation}
+  {A quantity of smaller order than its argument as $q$ grows.}
+  {}
+  {thm:large-holes}
+\ReaderSymbol{paper-start}{\operatorname{MATCH}}
+  {Matching design}{Design notation}
+  {$\operatorname{MATCH}(k,s,\lambda)$: matchings of $s$ edges in $K_k$ covering each pair of disjoint edges $\lambda$ times.}
+  {}
+  {sec:introduction}
+
+% --- sec:introduction ---
+\ReaderUse{sec:introduction}{paper-start}{A}
+\ReaderUse{sec:introduction}{paper-start}{q}
+\ReaderUse{sec:introduction}{paper-start}{\cH}
+\ReaderUse{sec:introduction}{paper-start}{\cC}
+\ReaderUse{sec:introduction}{paper-start}{\PG}
+\ReaderUse{sec:introduction}{paper-start}{\rhoC}
+\ReaderUse{sec:introduction}{paper-start}{k}
+\ReaderUse{sec:introduction}{paper-start}{n}
+\ReaderUse{sec:introduction}{paper-start}{o}
+\ReaderUse{sec:introduction}{paper-start}{\operatorname{MATCH}}
+\ReaderSymbol{sec:introduction}{x}
+  {External point}{Point}
+  {A point of the plane outside the arc.}
+  {}
+  {thm:main}
+\ReaderSymbol{sec:introduction}{y}
+  {Hole}{Point of the holes}
+  {A point of $\cH$.}
+  {}
+  {thm:main}
+\ReaderSymbol{sec:introduction}{a}
+  {Arc points}{Points of $A$}
+  {Two points of the arc; the line $ab$ is a secant.}
+  {}
+  {def:relative}
+\ReaderAlias{sec:introduction}{a}{b}
+\ReaderSymbol{sec:introduction}{\cU_{\cH}}
+  {Uncovered locus relative to holes}{Point set}
+  {The points outside $A$ and the subscripted hole set that lie on no secant; with the empty set, every point off $A$ on no secant.}
+  {}
+  {def:relative}
+\ReaderAlias{sec:introduction}{\cU_{\cH}}{\cU_{\cC}}
+\ReaderAlias{sec:introduction}{\cU_{\cH}}{\cU_{\varnothing}}
+\ReaderSymbol{sec:introduction}{U}
+  {Ordinary uncovered locus}{Point set}
+  {$U(A)$: the points off $A$ lying on no secant of $A$.}
+  {}
+  {def:relative}
+\ReaderSymbol{sec:introduction}{\Pi}
+  {Plane}{Finite projective plane}
+  {A projective plane of order $q$.}
+  {}
+  {thm:main}
+\ReaderSymbol{sec:introduction}{r}
+  {Secant index}{Integer function}
+  {$r(x)$ is the number of secants of $A$ through the point $x$.}
+  {}
+  {thm:main}
+\ReaderSymbol{sec:introduction}{m}
+  {Largest secant index}{Integer}
+  {$m=\lfloor k/2\rfloor$.}
+  {}
+  {thm:main}
+\ReaderSymbol{sec:introduction}{N}
+  {Number of secants}{Integer}
+  {$N=\binom{k}{2}$.}
+  {}
+  {thm:main}
+\ReaderSymbol{sec:introduction}{\cX_{\cH}}
+  {Covered required points}{Point set}
+  {Points outside $A\cup\cH$ that lie on a secant of $A$.}
+  {}
+  {thm:main}
+\ReaderAlias{sec:introduction}{\cX_{\cH}}{\cX}
+\ReaderSymbol{sec:introduction}{\IH}
+  {Incidence on the holes}{Integer}
+  {$\IH(A)=\sum_{y\in\cH}r(y)$.}
+  {}
+  {thm:main}
+\ReaderSymbol{sec:introduction}{\Delta_{\cH}}
+  {Coverage defect}{Rational number}
+  {The counting ceiling on covered required points minus their actual number.}
+  {}
+  {thm:main}
+\ReaderAlias{sec:introduction}{\Delta_{\cH}}{\Delta}
+\ReaderSymbol{sec:introduction}{K_k}
+  {Complete graph}{Graph}
+  {The complete graph on $k$ vertices; its edges label the secants.}
+  {}
+  {cor:intro-rigidity}
+\ReaderSymbol{sec:introduction}{KG}
+  {Kneser graph}{Graph}
+  {$KG(k,2)$: vertices are the edges of $K_k$, adjacent when disjoint.}
+  {}
+  {cor:intro-rigidity}
+\ReaderSymbol{sec:introduction}{K}
+  {Ground field}{Field}
+  {The field over which a Desarguesian plane is defined.}
+  {}
+  {cor:intro-rigidity}
+\ReaderSymbol{sec:introduction}{K_n}
+  {Complete graph on n vertices}{Graph}
+  {The graph in which the matchings of a design live.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{s}
+  {Matching size}{Integer}
+  {The number of edges in each matching of a matching design.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{\lambda}
+  {Design index}{Integer}
+  {The number of blocks containing each pair of disjoint edges.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{L_2}
+  {Corrected moment bound}{Integer function}
+  {$L_2(q)$: the least size allowed by the two secant moments.}
+  {}
+  {thm:main-conic}
+\ReaderSymbol{sec:introduction}{j}
+  {Candidate size}{Integer}
+  {The variable minimised over in the definition of $L_2(q)$.}
+  {}
+  {thm:main-conic}
+\ReaderSymbol{sec:introduction}{\F_q}
+  {Finite field}{Field}
+  {The field with $q$ elements; $\cC(\F_q)$ is the set of its points on the conic.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{[k,k-3,4]_q}
+  {Code parameters}{Linear code}
+  {Length $k$, dimension $k-3$ and minimum distance 4 over the field with $q$ elements.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{r\ge5}
+  {Extension degree}{Odd integer}
+  {In the cited theorem, the odd degree $r$ of the field extension, at least 5.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{q^r}
+  {Extension order}{Prime power}
+  {The order of the plane over the degree-$r$ extension of $\F_q$ in the cited theorem, with $r$ odd.}
+  {}
+  {sec:introduction}
+\ReaderSymbol{sec:introduction}{\operatorname{MATCH}(n,s,\lambda)}
+  {Matching design on n vertices}{Design notation}
+  {Matchings of $s$ edges in $K_n$, where $n$ counts vertices, covering each pair of disjoint edges $\lambda$ times.}
+  {}
+  {sec:introduction}
+\ReaderDetail{sec:introduction}{n}{restriction}{In $K_n$ and $\operatorname{MATCH}(n,s,\lambda)$ the letter counts vertices; those spellings are defined separately.}
+
+% --- sec:classical ---
+\ReaderUse{sec:classical}{sec:introduction}{A}
+\ReaderUse{sec:classical}{sec:introduction}{q}
+\ReaderUse{sec:classical}{sec:introduction}{k}
+\ReaderUse{sec:classical}{sec:introduction}{x}
+\ReaderUse{sec:classical}{sec:introduction}{r}
+\ReaderUse{sec:classical}{sec:introduction}{m}
+\ReaderUse{sec:classical}{sec:introduction}{N}
+\ReaderUse{sec:classical}{sec:introduction}{\Pi}
+\ReaderUse{sec:classical}{sec:introduction}{a}
+\ReaderSymbol{sec:classical}{r_A}
+  {Secant index for A}{Integer function}
+  {The number of secants of $A$ through a point; usually written $r$.}
+  {}
+  {sec:classical}
+
+% --- sec:defect ---
+\ReaderUse{sec:defect}{sec:introduction}{A}
+\ReaderUse{sec:defect}{sec:introduction}{q}
+\ReaderUse{sec:defect}{sec:introduction}{k}
+\ReaderUse{sec:defect}{sec:introduction}{x}
+\ReaderUse{sec:defect}{sec:introduction}{y}
+\ReaderUse{sec:defect}{sec:introduction}{r}
+\ReaderUse{sec:defect}{sec:introduction}{m}
+\ReaderUse{sec:defect}{sec:introduction}{N}
+\ReaderUse{sec:defect}{sec:introduction}{\Pi}
+\ReaderUse{sec:defect}{sec:introduction}{\cH}
+\ReaderUse{sec:defect}{sec:introduction}{\cX_{\cH}}
+\ReaderUse{sec:defect}{sec:introduction}{\IH}
+\ReaderUse{sec:defect}{sec:introduction}{\Delta_{\cH}}
+\ReaderUse{sec:defect}{sec:introduction}{U}
+\ReaderUse{sec:defect}{sec:introduction}{\cU_{\cH}}
+\ReaderUse{sec:defect}{sec:introduction}{\lambda}
+\ReaderUse{sec:defect}{sec:introduction}{L_2}
+\ReaderUse{sec:defect}{sec:introduction}{K_k}
+\ReaderUse{sec:defect}{sec:introduction}{KG}
+\ReaderUse{sec:defect}{sec:introduction}{K}
+\ReaderUse{sec:defect}{sec:introduction}{\operatorname{MATCH}}
+\ReaderSymbol{sec:defect}{V_{\cH}}
+  {Required locus}{Point set}
+  {$\Pi\setminus(A\cup\cH)$, the points the secants are asked to cover.}
+  {}
+  {sec:defect}
+\ReaderSymbol{sec:defect}{h}
+  {Number of holes}{Integer}
+  {$h=|\cH|$.}
+  {}
+  {cor:arbitrary-holes}
+\ReaderSymbol{sec:defect}{M}
+  {Intermediate required points}{Point set}
+  {Covered required points with index from 2 to $m-1$.}
+  {}
+  {cor:stability}
+\ReaderSymbol{sec:defect}{J}
+  {Intermediate holes}{Point set}
+  {Holes with index from 1 to $m-1$.}
+  {}
+  {cor:stability}
+\ReaderSymbol{sec:defect}{D}
+  {Intrinsic defect}{Integer function}
+  {$D(A)=\Delta_{\varnothing}(A)$, the defect with no holes.}
+  {}
+  {prop:intrinsic-defect}
+\ReaderSymbol{sec:defect}{\Delta_{\varnothing}}
+  {Quantity with no holes}{Defect or covered set}
+  {The defect, or the covered set, computed with the hole set empty.}
+  {}
+  {prop:intrinsic-defect}
+\ReaderAlias{sec:defect}{\Delta_{\varnothing}}{\cX_{\varnothing}}
+\ReaderSymbol{sec:defect}{\mathbf 1_{\{r>0\}}}
+  {Indicator}{Function}
+  {Equals 1 when the condition in the subscript holds and 0 otherwise.}
+  {}
+  {thm:defect}
+\ReaderSymbol{sec:defect}{E}
+  {Edge set}{Graph notation}
+  {The set of edges of the named graph.}
+  {}
+  {thm:matching-design}
+\ReaderSymbol{sec:defect}{G_{\rm bad}}
+  {Bad-concurrence graph}{Subgraph of the Kneser graph}
+  {The edges lying in concurrence cliques of order between 2 and $m-1$.}
+  {}
+  {cor:bad-concurrence-stability}
+\ReaderSymbol{sec:defect}{M_x}
+  {Matching at a point}{Matching in $K_k$}
+  {The secants through $x$, seen as edges of $K_k$.}
+  {}
+  {thm:matching-design}
+\ReaderSymbol{sec:defect}{K_{M_x}}
+  {Clique}{Complete graph}
+  {The clique on the edges of a matching, or a complete graph on $m$ such vertices.}
+  {}
+  {thm:matching-design}
+\ReaderAlias{sec:defect}{K_{M_x}}{K_m}
+\ReaderSymbol{sec:defect}{Z}
+  {Maximum-index points}{Point set}
+  {The points off $A$ through which exactly $m$ secants pass.}
+  {}
+  {thm:matching-design}
+\ReaderSymbol{sec:defect}{\tau}
+  {Vertex-cover number}{Integer}
+  {The least number of vertices meeting every edge of the graph.}
+  {}
+  {cor:bad-concurrence-stability}
+\ReaderSymbol{sec:defect}{v}
+  {Blocks of a full design}{Integer}
+  {The number of matchings a complete design would have.}
+  {}
+  {cor:matching-nonexistence-gap}
+\ReaderSymbol{sec:defect}{b}
+  {Blocks present}{Integer}
+  {The number of maximum matchings given by the concurrence cliques.}
+  {}
+  {cor:matching-nonexistence-gap}
+\ReaderSymbol{sec:defect}{B}
+  {Leftover Kneser edges}{Integer}
+  {The number of Kneser edges outside the maximum cliques.}
+  {}
+  {cor:matching-nonexistence-gap}
+\ReaderSymbol{sec:defect}{L_\infty}
+  {Line at infinity}{Line}
+  {A line disjoint from the arc, removed to form the affine plane.}
+  {}
+  {cor:affine}
+\ReaderSymbol{sec:defect}{I_{L_\infty}}
+  {Incidence on the line}{Integer}
+  {The sum of the secant indices over the points of the line at infinity.}
+  {}
+  {cor:affine}
+\ReaderSymbol{cor:bad-concurrence-stability}{D}
+  {Deleted secants}{Set of secants}
+  {A set of secants meeting every bad Kneser edge.}
+  {}
+  {cor:bad-concurrence-stability}
+\ReaderSymbol{rem:deletion-slack}{D}
+  {Deleted secants}{Set of secants}
+  {A set of secants meeting every bad Kneser edge.}
+  {}
+  {cor:bad-concurrence-stability}
+\ReaderSymbol{rem:deletion-slack}{\mathcal B_R}
+  {Bad required centres}{Point set}
+  {Off-hole centres with index from 2 to $m-1$.}
+  {}
+  {rem:deletion-slack}
+\ReaderSymbol{rem:deletion-slack}{\mathcal B_H}
+  {Bad hole centres}{Point set}
+  {Holes with index from 1 to $m-1$.}
+  {}
+  {rem:deletion-slack}
+\ReaderSymbol{rem:deletion-slack}{\Omega}
+  {Overlap slack}{Nonnegative integer}
+  {How much the local deletion sets overlap.}
+  {}
+  {rem:deletion-slack}
+\ReaderSymbol{rem:deletion-slack}{z}
+  {Centre}{Point}
+  {A point of either set of bad centres.}
+  {}
+  {rem:deletion-slack}
+
+% --- sec:conic ---
+\ReaderUse{sec:conic}{sec:introduction}{A}
+\ReaderUse{sec:conic}{sec:introduction}{q}
+\ReaderUse{sec:conic}{sec:introduction}{k}
+\ReaderUse{sec:conic}{sec:introduction}{x}
+\ReaderUse{sec:conic}{sec:introduction}{y}
+\ReaderUse{sec:conic}{sec:introduction}{r}
+\ReaderUse{sec:conic}{sec:introduction}{m}
+\ReaderUse{sec:conic}{sec:introduction}{\cC}
+\ReaderUse{sec:conic}{sec:introduction}{\cH}
+\ReaderUse{sec:conic}{sec:introduction}{\PG}
+\ReaderUse{sec:conic}{sec:introduction}{\rhoC}
+\ReaderUse{sec:conic}{sec:introduction}{\IH}
+\ReaderUse{sec:conic}{sec:introduction}{L_2}
+\ReaderUse{sec:conic}{sec:introduction}{\cU_{\cH}}
+\ReaderUse{sec:conic}{sec:introduction}{U}
+\ReaderUse{sec:conic}{sec:introduction}{\F_q}
+\ReaderUse{sec:conic}{sec:introduction}{o}
+\ReaderSymbol{sec:conic}{V_{\cC}}
+  {Required locus for a conic}{Point set}
+  {The points outside $A$ and the conic.}
+  {}
+  {sec:conic}
+\ReaderSymbol{sec:conic}{\ell}
+  {Secant}{Line}
+  {A secant of the arc.}
+  {}
+  {sec:conic}
+\ReaderSymbol{sec:conic}{\IC}
+  {Incidence on the conic}{Integer}
+  {$\IC(A)=\sum_{y\in\cC}r(y)$.}
+  {}
+  {sec:conic}
+\ReaderSymbol{cor:even-equality-spectrum}{Q}
+  {Shifted arc size}{Integer}
+  {$Q=k-2$.}
+  {}
+  {cor:even-equality-spectrum}
+\ReaderSymbol{cor:even-equality-spectrum}{Z}
+  {Maximum-index points}{Point set}
+  {The points off $A$ with index $m$.}
+  {}
+  {cor:even-equality-spectrum}
+\ReaderSymbol{cor:even-equality-spectrum}{s}
+  {Maximum-index conic points}{Integer}
+  {$s=|Z\cap\cC|$.}
+  {}
+  {cor:even-equality-spectrum}
+\ReaderSymbol{cor:even-equality-spectrum}{B}
+  {Exceptional order}{Integer}
+  {$B=Q(Q+1)/2$.}
+  {}
+  {cor:even-equality-spectrum}
+\ReaderSymbol{cor:even-equality-spectrum}{t}
+  {Offset from the exceptional order}{Integer}
+  {Defined by $q=B+t$.}
+  {}
+  {cor:even-equality-spectrum}
+\ReaderSymbol{cor:odd-equality-spectrum}{Q}
+  {Shifted arc size}{Integer}
+  {$Q=k-1$ for odd $k$.}
+  {}
+  {cor:odd-equality-spectrum}
+\ReaderSymbol{cor:odd-equality-spectrum}{R}
+  {Upper candidate order}{Integer}
+  {$R=\binom Q2-1$.}
+  {}
+  {cor:odd-equality-spectrum}
+\ReaderSymbol{cor:odd-equality-spectrum}{s}
+  {Maximum-index conic points}{Integer}
+  {The number of conic points of index $(k-1)/2$.}
+  {}
+  {cor:odd-equality-spectrum}
+\ReaderSymbol{cor:odd-equality-spectrum}{t}
+  {Offset above R}{Integer}
+  {Defined by $q=R+t$.}
+  {}
+  {cor:odd-equality-spectrum}
+\ReaderSymbol{cor:odd-characteristic-two-equality}{Q}
+  {Shifted arc size}{Integer}
+  {$Q=k-1$.}
+  {}
+  {cor:odd-characteristic-two-equality}
+\ReaderSymbol{cor:odd-characteristic-two-equality}{n}
+  {Exponent of the order}{Integer}
+  {A power of two equal to the candidate order is written $2^n$.}
+  {}
+  {cor:odd-characteristic-two-equality}
+\ReaderSymbol{cor:odd-characteristic-two-equality}{a}
+  {Half of Q}{Integer}
+  {$Q=2a$.}
+  {}
+  {cor:odd-characteristic-two-equality}
+\ReaderSymbol{cor:odd-characteristic-two-equality}{x}
+  {Auxiliary integer}{Integer}
+  {$x=4a-1$.}
+  {}
+  {cor:odd-characteristic-two-equality}
+\ReaderSymbol{cor:odd-characteristic-two-equality}{s}
+  {Maximum-index conic points}{Integer}
+  {The number of conic points of maximum index; here $s=q$.}
+  {}
+  {cor:odd-equality-spectrum}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{Q}
+  {Shifted arc size}{Integer}
+  {$Q=k-2$.}
+  {In $P,Q\in A$ and $P\ne Q$ the letter names an arc point; those spellings are defined separately.}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{B}
+  {Exceptional order}{Integer}
+  {$B=Q(Q+1)/2$.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{n}
+  {Exponent of the order}{Integer}
+  {$q=2^n$.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{s}
+  {Maximum-index conic points}{Integer}
+  {The number of conic points of index $m$.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{\nu}
+  {Nucleus}{Point}
+  {The point through which every tangent of $\cC$ passes in characteristic two.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{PQ}
+  {Tangent secant}{Line}
+  {The arc secant through $\nu$ that is tangent to the conic.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{T}
+  {Contact point}{Point of the conic}
+  {The point where the tangent secant touches the conic.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{R}
+  {Projection centre}{Point}
+  {A point off the conic from which the chord involution is taken.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{R'}
+  {Partner point}{Point of $A$}
+  {The arc point matched with $R$ by the secants through $Y$.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{\sigma_R}
+  {Chord involution}{Permutation of the conic}
+  {Exchanges the two points in which a line through the named centre meets the conic.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderAlias{cor:characteristic-two-equality-spectrum}{\sigma_R}{\sigma_\nu}
+\ReaderAlias{cor:characteristic-two-equality-spectrum}{\sigma_R}{\sigma_P}
+\ReaderAlias{cor:characteristic-two-equality-spectrum}{\sigma_R}{\sigma_Q}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{S}
+  {Maximum-index conic points}{Point set}
+  {The conic points of index $m$; it has $k-1$ elements.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{Y}
+  {Conic point of the set}{Point}
+  {A member of $S$.}
+  {In the equation $XZ=Y^2$ the letter is a coordinate; the equation is defined separately.}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{X}
+  {Homogeneous coordinate}{Coordinate}
+  {A coordinate of the plane in which the conic is $XZ=Y^2$.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderAlias{cor:characteristic-two-equality-spectrum}{X}{Z}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{u}
+  {Conic parameter}{Element of $\F_q$}
+  {Parameter of the conic point $c(u)$.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderAlias{cor:characteristic-two-equality-spectrum}{u}{v}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{c}
+  {Conic parametrisation}{Map}
+  {$c(u)=(u^2,u,1)$.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{a}
+  {Translation parameter}{Element of $\F_q$}
+  {The centre $(a,1,0)$ induces $u\mapsto u+a$.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{a_P}
+  {Translation parameters}{Elements of $\F_q$}
+  {The parameters of the involutions centred at the two arc points.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderAlias{cor:characteristic-two-equality-spectrum}{a_P}{a_Q}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{P,Q\in A}
+  {Ends of the tangent secant}{Points of $A$}
+  {$P$ and $Q$ are the two distinct arc points on the secant tangent to the conic.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderAlias{cor:characteristic-two-equality-spectrum}{P,Q\in A}{P\ne Q}
+\ReaderSymbol{cor:characteristic-two-equality-spectrum}{XZ=Y^2}
+  {Standard conic equation}{Equation in coordinates}
+  {The conic in homogeneous coordinates $X$, $Y$, $Z$.}
+  {}
+  {cor:characteristic-two-equality-spectrum}
+\ReaderSymbol{cor:small-even-equality}{Q}
+  {Even prime power}{Integer}
+  {An even prime power at least 4, with $k=Q+2$.}
+  {}
+  {cor:small-even-equality}
+\ReaderSymbol{cor:small-even-equality}{d}
+  {Extension degree}{Integer}
+  {The plane has order $Q^d$ with $d\ge2$.}
+  {}
+  {cor:small-even-equality}
+\ReaderSymbol{cor:small-even-equality}{\alpha}
+  {Field generator}{Element of $\F_8$}
+  {A root of $\alpha^3+\alpha+1=0$.}
+  {}
+  {cor:small-even-equality}
+\ReaderSymbol{cor:small-even-equality}{\F_8}
+  {Small fields}{Field}
+  {The fields with eight and with two elements.}
+  {}
+  {cor:small-even-equality}
+\ReaderAlias{cor:small-even-equality}{\F_8}{\F_2}
+\ReaderSymbol{cor:small-even-equality}{\mathcal D}
+  {Constituent conic}{Conic}
+  {The conic $XZ=Y^2$, which with its nucleus forms the arc.}
+  {}
+  {cor:small-even-equality}
+\ReaderSymbol{cor:small-even-equality}{N_{\mathcal D}}
+  {Nucleus of the constituent conic}{Point}
+  {The point $(0,1,0)$.}
+  {}
+  {cor:small-even-equality}
+\ReaderSymbol{cor:small-even-equality}{X}
+  {Homogeneous coordinate}{Coordinate}
+  {A coordinate of the plane over $\F_8$.}
+  {}
+  {cor:small-even-equality}
+\ReaderAlias{cor:small-even-equality}{X}{Y}
+\ReaderAlias{cor:small-even-equality}{X}{Z}
+\ReaderSymbol{cor:small-even-equality}{t}
+  {Affine parameter}{Element of $\F_8$}
+  {Parameterises the affine points $(t^2,t,1)$ of the conic.}
+  {}
+  {cor:small-even-equality}
+\ReaderSymbol{cor:exact-integer-bound}{L_1}
+  {Moment lower bounds}{Integer functions}
+  {Least arc sizes allowed by the first moment, and after the second-moment correction.}
+  {}
+  {cor:exact-integer-bound}
+\ReaderAlias{cor:exact-integer-bound}{L_1}{L_2}
+\ReaderSymbol{lem:polynomial-estimate}{P_s}
+  {Estimate polynomial}{Cubic in $a$}
+  {The difference of the two sides of the bound after substitution.}
+  {}
+  {lem:polynomial-estimate}
+\ReaderSymbol{lem:polynomial-estimate}{s}
+  {Scale}{Real number}
+  {At least 2; later $s=\sqrt{2q}$.}
+  {}
+  {lem:polynomial-estimate}
+\ReaderSymbol{lem:polynomial-estimate}{a}
+  {Offset}{Real number}
+  {Lies between 0 and 2; later $a=k-s$.}
+  {}
+  {lem:polynomial-estimate}
+\ReaderSymbol{thm:asymptotic}{s}
+  {Scale}{Real number}
+  {$s=\sqrt{2q}$.}
+  {}
+  {thm:asymptotic}
+\ReaderSymbol{thm:asymptotic}{a}
+  {Offset}{Real number}
+  {$a=k-s$.}
+  {}
+  {thm:asymptotic}
+\ReaderSymbol{thm:asymptotic}{P_s}
+  {Estimate polynomial}{Cubic in $a$}
+  {The polynomial of the preceding lemma.}
+  {}
+  {lem:polynomial-estimate}
+\ReaderSymbol{thm:large-holes}{\cH_q}
+  {Hole sets and their sizes}{Point set and integer}
+  {A set of $h_q$ holes in a plane of order $q$.}
+  {}
+  {thm:large-holes}
+\ReaderAlias{thm:large-holes}{\cH_q}{h_q}
+\ReaderSymbol{thm:large-holes}{A_q}
+  {Arcs and their sizes}{Arc and integer}
+  {A $k_q$-arc complete outside the hole set.}
+  {}
+  {thm:large-holes}
+\ReaderAlias{thm:large-holes}{A_q}{k_q}
+\ReaderSymbol{thm:large-holes}{\lambda}
+  {Hole density}{Real number}
+  {The limit of $h_q/q^{3/2}$.}
+  {}
+  {thm:large-holes}
+\ReaderSymbol{thm:large-holes}{a_q}
+  {Offset}{Real number}
+  {$a_q=k_q-\sqrt{2q}$.}
+  {}
+  {thm:large-holes}
+\ReaderSymbol{thm:large-holes}{a}
+  {Bounded offset}{Real number}
+  {The value $k-\sqrt{2q}$ along a subsequence.}
+  {}
+  {thm:large-holes}
+\ReaderSymbol{thm:large-holes}{O}
+  {Bounded order}{Asymptotic notation}
+  {Bounded by a constant multiple of the argument.}
+  {}
+  {thm:large-holes}
+\ReaderSymbol{thm:large-holes}{\varepsilon}
+  {Exponent margin}{Positive number}
+  {Any fixed positive amount below the exponent $3/2$.}
+  {}
+  {thm:large-holes}
+\ReaderSymbol{rem:scale}{O}
+  {Bounded order}{Asymptotic notation}
+  {Bounded by a constant multiple of the argument.}
+  {}
+  {rem:scale}
+\ReaderSymbol{rem:scale}{\Theta}
+  {Exact order}{Asymptotic notation}
+  {Bounded above and below by constant multiples of the argument.}
+  {}
+  {rem:scale}
+\ReaderSymbol{rem:independent-domination}{\Gamma_A}
+  {Completion graph}{Graph}
+  {On the uncovered conic points; two are adjacent when their line passes through an arc point.}
+  {}
+  {rem:independent-domination}
+\ReaderSymbol{rem:independent-domination}{S}
+  {Added conic points}{Point set}
+  {A set of conic points added to the arc.}
+  {}
+  {rem:independent-domination}
+\ReaderSymbol{rem:independent-domination}{s}
+  {Added points}{Conic points}
+  {Two points of $S$.}
+  {}
+  {rem:independent-domination}
+\ReaderAlias{rem:independent-domination}{s}{s'}
+\ReaderSymbol{rem:independent-domination}{u}
+  {Uncovered point}{Conic point}
+  {A point of $U$.}
+  {}
+  {rem:independent-domination}
+\ReaderSymbol{rem:independent-domination}{v}
+  {Second uncovered point}{Conic point}
+  {A point of $U$.}
+  {}
+  {rem:independent-domination}
+\ReaderSymbol{rem:independent-domination}{a}
+  {Arc point}{Point of $A$}
+  {A point of the arc.}
+  {}
+  {rem:independent-domination}
+\ReaderSymbol{rem:independent-domination}{\iota_a}
+  {Chord involution at a}{Map}
+  {Sends a conic point to the other conic point on its line through $a$, or to itself when that line is tangent.}
+  {}
+  {rem:independent-domination}
+\ReaderSymbol{rem:independent-domination}{i}
+  {Independent domination number}{Graph invariant}
+  {$i(\Gamma_A)$ is the size of a smallest maximal independent set.}
+  {}
+  {rem:independent-domination}
+
+% --- sec:caps ---
+\ReaderUse{sec:caps}{sec:introduction}{q}
+\ReaderUse{sec:caps}{sec:introduction}{k}
+\ReaderUse{sec:caps}{sec:introduction}{n}
+\ReaderUse{sec:caps}{sec:introduction}{y}
+\ReaderUse{sec:caps}{sec:introduction}{r}
+\ReaderUse{sec:caps}{sec:introduction}{m}
+\ReaderUse{sec:caps}{sec:introduction}{N}
+\ReaderUse{sec:caps}{sec:introduction}{\cX_{\cH}}
+\ReaderUse{sec:caps}{sec:introduction}{\IH}
+\ReaderUse{sec:caps}{sec:introduction}{\Delta_{\cH}}
+\ReaderUse{sec:caps}{sec:introduction}{\PG}
+\ReaderUse{sec:caps}{sec:introduction}{o}
+\ReaderUse{sec:caps}{sec:defect}{h}
+\ReaderSymbol{sec:caps}{A}
+  {Cap}{Point set}
+  {A set of $k$ points of $\PG(n,q)$, no three collinear.}
+  {}
+  {sec:caps}
+\ReaderSymbol{sec:caps}{x}
+  {External point}{Point}
+  {A point of $\PG(n,q)$ outside the cap.}
+  {}
+  {sec:caps}
+\ReaderSymbol{sec:caps}{\cH}
+  {Prescribed holes}{Point set}
+  {Points of $\PG(n,q)$, disjoint from the cap, that the secants are allowed to leave uncovered.}
+  {}
+  {sec:caps}
+\ReaderSymbol{sec:caps}{V_{\cH}}
+  {Required locus}{Point set}
+  {$\PG(n,q)$ with $A$ and $\cH$ removed.}
+  {}
+  {sec:caps}
+\ReaderSymbol{sec:caps}{D}
+  {Intrinsic defect}{Rational-valued function}
+  {$D(A)$ is the defect with no holes; for $n\ge3$ it need not be an integer.}
+  {}
+  {thm:cap-defect-identity}
+\ReaderSymbol{sec:caps}{\theta_j}
+  {Point count of a subspace}{Integer}
+  {$\theta_j=(q^{j+1}-1)/(q-1)$, the number of points of $\PG(j,q)$.}
+  {}
+  {sec:caps}
+\ReaderAlias{sec:caps}{\theta_j}{\theta_{n-2}}
+\ReaderAlias{sec:caps}{\theta_j}{\theta_3}
+\ReaderAlias{sec:caps}{\theta_j}{\theta_n}
+\ReaderSymbol{sec:caps}{j}
+  {Dimension index}{Integer}
+  {The dimension of the subspace counted by $\theta_j$.}
+  {}
+  {sec:caps}
+\ReaderSymbol{sec:caps}{c_4}
+  {Coplanar quadruples}{Integer}
+  {The number of four-point subsets of the cap lying in a plane.}
+  {}
+  {sec:caps}
+\ReaderSymbol{sec:caps}{\ell}
+  {Secant}{Line}
+  {A line through two cap points.}
+  {}
+  {subsec:coplanar-quadruples}
+\ReaderSymbol{sec:caps}{a}
+  {Secant endpoints}{Cap points}
+  {The two cap points on the secant.}
+  {}
+  {subsec:coplanar-quadruples}
+\ReaderAlias{sec:caps}{a}{b}
+\ReaderSymbol{sec:caps}{c}
+  {Further cap points}{Cap points}
+  {Two other points of the cap.}
+  {}
+  {subsec:coplanar-quadruples}
+\ReaderAlias{sec:caps}{c}{d}
+\ReaderSymbol{sec:caps}{T_\ell}
+  {Coplanar count of a secant}{Integer}
+  {The number of coplanar quadruples containing both endpoints of the secant.}
+  {}
+  {subsec:coplanar-quadruples}
+\ReaderSymbol{sec:caps}{B}
+  {Quadruple}{Subset of $A$}
+  {A four-point subset containing the two endpoints.}
+  {}
+  {subsec:coplanar-quadruples}
+\ReaderSymbol{sec:caps}{t}
+  {Planes through a line}{Integer}
+  {$t=\theta_{n-2}$.}
+  {}
+  {subsec:coplanar-quadruples}
+\ReaderSymbol{sec:caps}{\pi}
+  {Plane}{Plane through the secant}
+  {A plane containing the secant.}
+  {}
+  {subsec:coplanar-quadruples}
+\ReaderSymbol{sec:caps}{z_\pi}
+  {Plane occupancy}{Integer}
+  {The number of further cap points in the plane.}
+  {}
+  {subsec:coplanar-quadruples}
+\ReaderSymbol{sec:caps}{s}
+  {Balanced occupancy}{Integer}
+  {The quotient in $k-2=ts+b$.}
+  {}
+  {lem:pencil-bound}
+\ReaderSymbol{sec:caps}{B_n}
+  {Pencil bound}{Integer}
+  {$B_n(k,q)=t\binom s2+sb$.}
+  {}
+  {lem:pencil-bound}
+\ReaderAlias{sec:caps}{B_n}{B_2}
+\ReaderSymbol{lem:pencil-bound}{b}
+  {Remainder}{Integer}
+  {The remainder in $k-2=ts+b$, with $0\le b<t$.}
+  {}
+  {lem:pencil-bound}
+\ReaderSymbol{lem:pencil-bound}{z}
+  {Integer}{Integer}
+  {Any integer occupancy.}
+  {}
+  {lem:pencil-bound}
+\ReaderSymbol{subsec:secant-local}{T}
+  {Collision count}{Integer}
+  {A nonnegative integer, taken to be $T_\ell$ for a secant.}
+  {}
+  {subsec:secant-local}
+\ReaderSymbol{subsec:secant-local}{j}
+  {Full bundles}{Integer}
+  {The quotient of $T$ by $m-1$.}
+  {}
+  {subsec:secant-local}
+\ReaderSymbol{subsec:secant-local}{\rho}
+  {Remainder}{Integer}
+  {The remainder of $T$ modulo $m-1$.}
+  {}
+  {subsec:secant-local}
+\ReaderSymbol{subsec:secant-local}{\varphi_m}
+  {Smallest loss of a secant}{Function}
+  {The least coverage a secant with $T$ collisions must lose.}
+  {}
+  {subsec:secant-local}
+\ReaderUse{thm:secant-local-coverage}{subsec:secant-local}{j}
+\ReaderUse{thm:secant-local-coverage}{subsec:secant-local}{\rho}
+\ReaderUse{thm:secant-local-coverage}{subsec:secant-local}{\varphi_m}
+\ReaderSymbol{thm:secant-local-coverage}{Y}
+  {Covered points}{Point set}
+  {Points off $A$ on at least one secant.}
+  {}
+  {thm:secant-local-coverage}
+\ReaderSymbol{thm:secant-local-coverage}{L_\ell}
+  {Loss on a secant}{Rational number}
+  {The sum of $1-1/r(x)$ over the points of the secant off $A$.}
+  {}
+  {thm:secant-local-coverage}
+\ReaderSymbol{thm:secant-local-coverage}{\Lambda}
+  {Total overlap loss}{Integer}
+  {The sum of $r(x)-1$ over the covered points.}
+  {}
+  {prop:plane-fan}
+\ReaderUse{thm:secant-local-coverage}{sec:caps}{m}
+\ReaderUse{thm:secant-local-coverage}{sec:caps}{\ell}
+\ReaderUse{prop:plane-fan}{thm:secant-local-coverage}{Y}
+\ReaderUse{prop:plane-fan}{thm:secant-local-coverage}{\Lambda}
+\ReaderSymbol{prop:plane-fan}{h}
+  {Number of holes}{Integer}
+  {$h=|\cH|$.}
+  {}
+  {cor:arbitrary-holes}
+\ReaderSymbol{prop:plane-fan}{r_\pi}
+  {Index inside a plane}{Integer function}
+  {The number of secants of the planar arc $A\cap\pi$ through a point.}
+  {}
+  {prop:plane-fan}
+\ReaderSymbol{prop:plane-fan}{m_\pi}
+  {Largest planar index}{Integer}
+  {$\lfloor (z_\pi+2)/2\rfloor$.}
+  {}
+  {prop:plane-fan}
+\ReaderSymbol{prop:plane-fan}{\ell_i}
+  {Secants through a point}{Lines}
+  {The secants through the chosen point.}
+  {}
+  {prop:plane-fan}
+\ReaderAlias{prop:plane-fan}{\ell_i}{\ell_1}
+\ReaderAlias{prop:plane-fan}{\ell_i}{\ell_r}
+\ReaderAlias{prop:plane-fan}{\ell_i}{\ell_j}
+\ReaderSymbol{prop:plane-fan}{L_\ell}
+  {Loss on a secant}{Rational number}
+  {The share of the overlap loss assigned to the named secant.}
+  {}
+  {thm:secant-local-coverage}
+\ReaderAlias{prop:plane-fan}{L_\ell}{L_{\ell_i}}
+\ReaderAlias{prop:plane-fan}{L_\ell}{L_{cd}}
+\ReaderSymbol{prop:plane-fan}{O}
+  {Bounded order}{Asymptotic notation}
+  {Bounded by a constant multiple of the argument.}
+  {}
+  {prop:plane-fan}
+\ReaderSymbol{subsec:three-dimensions}{T_{ab}}
+  {Coplanar count of a pair}{Integer}
+  {The number of coplanar quadruples through the pair.}
+  {}
+  {subsec:three-dimensions}
+\ReaderSymbol{subsec:three-dimensions}{B_3}
+  {Pencil bound in space}{Integer}
+  {The pencil bound for $n=3$; here $k-q-3$.}
+  {}
+  {subsec:three-dimensions}
+\ReaderSymbol{subsec:three-dimensions}{z}
+  {Integer}{Integer}
+  {Any integer occupancy.}
+  {}
+  {subsec:three-dimensions}
+\ReaderSymbol{cor:pg3q-complete-caps}{h}
+  {Number of holes}{Integer}
+  {$h=|\cH|$.}
+  {}
+  {cor:pg3q-complete-caps}
+\ReaderSymbol{cor:pg3q-complete-caps}{h_q}
+  {Hole counts}{Integer}
+  {The number of holes in the sequence.}
+  {}
+  {cor:pg3q-complete-caps}
+\ReaderSymbol{cor:pg3q-complete-caps}{\cH_q}
+  {Sequence of holes and sizes}{Set and integer}
+  {The hole set and cap size at order $q$.}
+  {}
+  {cor:pg3q-complete-caps}
+\ReaderAlias{cor:pg3q-complete-caps}{\cH_q}{k_q}
+\ReaderSymbol{cor:pg3q-complete-caps}{\lambda}
+  {Hole density}{Real number}
+  {The limit of $h_q/q^2$.}
+  {}
+  {cor:pg3q-complete-caps}
+\ReaderSymbol{cor:pg3q-complete-caps}{a}
+  {Bounded offset}{Real number}
+  {The value of $a_q$ along a subsequence.}
+  {}
+  {cor:pg3q-complete-caps}
+\ReaderSymbol{cor:pg3q-complete-caps}{a_q}
+  {Offset}{Real number}
+  {$a_q=k_q-\sqrt2\,q$.}
+  {}
+  {cor:pg3q-complete-caps}
+\ReaderSymbol{cor:pg3q-complete-caps}{O}
+  {Bounded order}{Asymptotic notation}
+  {Bounded by a constant multiple of the argument.}
+  {}
+  {cor:pg3q-complete-caps}
+\ReaderSymbol{subsec:higher-dimensions}{H}
+  {Parity-check matrix}{Matrix}
+  {Its columns are representatives of the cap points.}
+  {}
+  {subsec:higher-dimensions}
+\ReaderSymbol{subsec:higher-dimensions}{C}
+  {Code}{Linear code}
+  {The kernel of $H$.}
+  {In $Cq^2$ and $4C$ the letter is a constant; those spellings are defined separately.}
+  {subsec:higher-dimensions}
+\ReaderSymbol{subsec:higher-dimensions}{A_4}
+  {Weight-four count}{Integer}
+  {The number of codewords of weight four.}
+  {}
+  {subsec:higher-dimensions}
+\ReaderSymbol{subsec:higher-dimensions}{T_{ab}}
+  {Coplanar count of a pair}{Integer}
+  {The number of coplanar quadruples through the pair.}
+  {}
+  {subsec:higher-dimensions}
+\ReaderSymbol{subsec:higher-dimensions}{Cq^2}
+  {Second-moment constant}{Positive constant}
+  {$C$ is a constant for which the mean of $T_\ell^2$ is at most $Cq^2$.}
+  {}
+  {subsec:higher-dimensions}
+\ReaderAlias{subsec:higher-dimensions}{Cq^2}{4C}
+\ReaderSymbol{subsec:higher-dimensions}{c}
+  {Codeword}{Vector of the code}
+  {A codeword of weight four.}
+  {}
+  {subsec:higher-dimensions}
+\ReaderSymbol{subsec:higher-dimensions}{\eta}
+  {Proportion of secants}{Real number}
+  {A proportion of the secants with many collisions.}
+  {}
+  {subsec:higher-dimensions}
+\ReaderSymbol{subsec:higher-dimensions}{d}
+  {Collision threshold}{Integer}
+  {A lower bound on $T_\ell$ on that proportion.}
+  {}
+  {subsec:higher-dimensions}
+\ReaderSymbol{subsec:higher-dimensions}{\lambda}
+  {Hole density}{Real number}
+  {$h=\lambda q^{n-1}+o(q^{n-1})$.}
+  {}
+  {subsec:higher-dimensions}
+\ReaderSymbol{subsec:higher-dimensions}{h}
+  {Number of holes}{Integer}
+  {$h=|\cH|$.}
+  {}
+  {subsec:higher-dimensions}
+\ReaderSymbol{subsec:higher-dimensions}{\mathbb E}
+  {Average}{Expectation}
+  {The average over the secants.}
+  {}
+  {subsec:higher-dimensions}
+\ReaderSymbol{subsec:higher-dimensions}{\gamma}
+  {Lower proportion}{Positive constant}
+  {A hypothetical constant with mean collision count at least $\gamma q$.}
+  {}
+  {subsec:higher-dimensions}
+\ReaderUse{cor:pg3q-complete-caps}{sec:caps}{m}
+\ReaderUse{cor:pg3q-complete-caps}{subsec:secant-local}{T}
+\ReaderUse{cor:pg3q-complete-caps}{subsec:secant-local}{\varphi_m}
+\ReaderSymbol{sec:caps}{(k,n)}
+  {Plane arc parameters}{Pair of integers}
+  {In a $(k,n)$-arc of a plane, $k$ is its number of points and $n$ the largest number of them on one line.}
+  {}
+  {sec:caps}
+\ReaderDetail{sec:caps}{n}{restriction}{In $(k,n)$-arcs it bounds the points on a line; that spelling is defined separately.}
+
+% --- sec:conclusion ---
+\ReaderUse{sec:conclusion}{sec:introduction}{A}
+\ReaderUse{sec:conclusion}{sec:introduction}{q}
+\ReaderUse{sec:conclusion}{sec:introduction}{k}
+\ReaderUse{sec:conclusion}{sec:introduction}{n}
+\ReaderUse{sec:conclusion}{sec:introduction}{x}
+\ReaderUse{sec:conclusion}{sec:introduction}{r}
+\ReaderUse{sec:conclusion}{sec:introduction}{m}
+\ReaderUse{sec:conclusion}{sec:introduction}{\cC}
+\ReaderUse{sec:conclusion}{sec:introduction}{\PG}
+\ReaderUse{sec:conclusion}{sec:introduction}{\rhoC}
+\ReaderSymbol{sec:conclusion}{\Delta_{\cC}}
+  {Conic defect}{Rational number}
+  {The coverage defect with the conic as hole set.}
+  {}
+  {prob:small-arcs}
+\ReaderSymbol{sec:conclusion}{O}
+  {Bounded order}{Asymptotic notation}
+  {Bounded by a constant multiple of the argument.}
+  {}
+  {sec:conclusion}
+\ReaderSymbol{sec:conclusion}{c}
+  {Exponent constant}{Constant}
+  {The constant exponent in the logarithmic factor.}
+  {}
+  {cor:kim-vu}
+\ReaderSymbol{sec:conclusion}{\varepsilon}
+  {Margin}{Positive number}
+  {The index is assumed to be below $m$ by at least the fraction $\varepsilon$ of $m$.}
+  {}
+  {prob:small-arcs}
+\ReaderSymbol{sec:conclusion}{\eta}
+  {Proportion}{Real number}
+  {A proportion of concurrent pairs, or of secants.}
+  {}
+  {sec:conclusion}
+\ReaderUse{sec:conclusion}{sec:caps}{c_4}
+\ReaderUse{sec:conclusion}{sec:caps}{T_\ell}
+
+% --- sec:equality-classifications ---
+\ReaderUse{sec:equality-classifications}{sec:introduction}{k}
+\ReaderUse{sec:equality-classifications}{sec:introduction}{m}
+\ReaderUse{sec:equality-classifications}{sec:introduction}{q}
+\ReaderUse{sec:equality-classifications}{sec:introduction}{K}
+\ReaderUse{sec:equality-classifications}{sec:introduction}{\Delta_{\cH}}
+\ReaderUse{sec:equality-classifications}{sec:introduction}{\lambda}
+\ReaderUse{sec:equality-classifications}{sec:introduction}{\operatorname{MATCH}}
+\ReaderSymbol{sec:equality-classifications}{A}
+  {Arc}{Point set}
+  {An arc of a projective plane: no three of its points are collinear.}
+  {}
+  {sec:equality-classifications}
+\ReaderSymbol{sec:equality-classifications}{\PG}
+  {Projective space}{Geometry}
+  {$\PG(n,K)$ is the projective space of dimension $n$ over the field $K$; over the field with $q$ elements it is written $\PG(n,q)$.}
+  {}
+  {sec:equality-classifications}
+\ReaderSymbol{sec:equality-classifications}{\mathcal D}
+  {Matching design}{Set of matchings}
+  {An abstract $\operatorname{MATCH}(k,m,1)$ design.}
+  {}
+  {def:rank-three-realization}
+\ReaderSymbol{sec:equality-classifications}{M}
+  {Block}{Matching}
+  {A matching of the design.}
+  {}
+  {def:rank-three-realization}
+\ReaderSymbol{sec:equality-classifications}{i}
+  {Vertex}{Index}
+  {A vertex of $K_k$.}
+  {}
+  {def:rank-three-realization}
+\ReaderAlias{sec:equality-classifications}{i}{j}
+\ReaderSymbol{sec:equality-classifications}{p_i}
+  {Realizing points}{Points of the plane}
+  {The point assigned to a vertex.}
+  {}
+  {def:rank-three-realization}
+\ReaderAlias{sec:equality-classifications}{p_i}{p_j}
+\ReaderSymbol{sec:equality-classifications}{\F_8}
+  {Field of eight elements}{Field}
+  {The smallest field over which the ten-point design is realized.}
+  {}
+  {thm:match-ten-realization}
+\ReaderSymbol{sec:equality-classifications}{\F_4}
+  {Field of four elements}{Field}
+  {The field that a six-point realization must contain.}
+  {}
+  {cor:six-seven-rigidity}
+\ReaderSymbol{sec:equality-classifications}{\omega}
+  {Cube root of unity}{Field element}
+  {A root of $\omega^2+\omega+1=0$.}
+  {}
+  {cor:six-seven-rigidity}
+\ReaderSymbol{sec:equality-classifications}{x}
+  {Homogeneous coordinate}{Coordinate}
+  {A coordinate of the plane.}
+  {}
+  {sec:equality-classifications}
+\ReaderAlias{sec:equality-classifications}{x}{y}
+\ReaderAlias{sec:equality-classifications}{x}{z}
+\ReaderSymbol{sec:equality-classifications}{t}
+  {Fifth-point parameter}{Field element}
+  {The fifth point is written $(1,t,1+t)$.}
+  {}
+  {cor:six-seven-rigidity}
+\ReaderSymbol{sec:equality-classifications}{v}
+  {Blocks of a full design}{Integer}
+  {The number of matchings of a complete design.}
+  {}
+  {cor:matching-nonexistence-gap}
+\ReaderSymbol{sec:equality-classifications}{d}
+  {Number of lines}{Integer}
+  {The number of lines of an arrangement.}
+  {}
+  {thm:char-zero-obstruction}
+\ReaderSymbol{sec:equality-classifications}{t_r}
+  {Multiple-point counts}{Integers}
+  {The number of points lying on exactly as many lines as the subscript says.}
+  {}
+  {thm:char-zero-obstruction}
+\ReaderAlias{sec:equality-classifications}{t_r}{t_2}
+\ReaderAlias{sec:equality-classifications}{t_r}{t_3}
+\ReaderAlias{sec:equality-classifications}{t_r}{t_d}
+\ReaderAlias{sec:equality-classifications}{t_r}{t_{d-1}}
+\ReaderAlias{sec:equality-classifications}{t_r}{t_{d-2}}
+\ReaderAlias{sec:equality-classifications}{t_r}{t_m}
+\ReaderAlias{sec:equality-classifications}{t_r}{t_5}
+\ReaderAlias{sec:equality-classifications}{t_r}{t_6}
+\ReaderSymbol{sec:equality-classifications}{r}
+  {Multiplicity}{Integer}
+  {The number of lines through a point of the arrangement.}
+  {}
+  {thm:char-zero-obstruction}
+\ReaderSymbol{thm:match-ten-realization}{\alpha}
+  {Incidence number}{Integer}
+  {The number of points of a line collinear with a given point off it, in the partial geometry.}
+  {}
+  {thm:match-ten-realization}
+\ReaderSymbol{thm:match-ten-realization}{e}
+  {Edge}{Edge of $K_{10}$}
+  {A point of the partial geometry.}
+  {}
+  {thm:match-ten-realization}
+\ReaderSymbol{thm:match-ten-realization}{E}
+  {Edge set}{Graph notation}
+  {$E(K_{10})$ is the set of edges of the complete graph.}
+  {}
+  {thm:match-ten-realization}
+\ReaderSymbol{thm:match-ten-realization}{K_{10}}
+  {Complete graph on ten vertices}{Graph}
+  {Its edges are the points of the partial geometry.}
+  {}
+  {thm:match-ten-realization}
+\ReaderSymbol{thm:match-ten-realization}{\operatorname{pg}(s,t,\alpha)}
+  {Partial geometry parameters}{Notation}
+  {The common convention for a partial geometry: $s$ is the line size minus one, $t$ the point degree minus one, and $\alpha$ the incidence number.}
+  {}
+  {thm:match-ten-realization}
+\ReaderSymbol{thm:match-ten-realization}{p_0}
+  {Normalised points}{Points of the plane}
+  {Points of a realization after relabelling and normalisation.}
+  {}
+  {thm:match-ten-realization}
+\ReaderAlias{thm:match-ten-realization}{p_0}{p_1}
+\ReaderAlias{thm:match-ten-realization}{p_0}{p_2}
+\ReaderAlias{thm:match-ten-realization}{p_0}{p_3}
+\ReaderAlias{thm:match-ten-realization}{p_0}{p_9}
+\ReaderSymbol{thm:match-ten-realization}{x_i}
+  {Affine coordinate}{Field element}
+  {The first coordinate of a remaining point.}
+  {}
+  {thm:match-ten-realization}
+\ReaderAlias{thm:match-ten-realization}{x_i}{x_9}
+\ReaderSymbol{thm:match-ten-realization}{y_i}
+  {Affine coordinate}{Field element}
+  {The second coordinate of a remaining point.}
+  {}
+  {thm:match-ten-realization}
+\ReaderSymbol{thm:match-ten-realization}{t}
+  {Realization parameter}{Field element}
+  {A root of $t^3+t+1=0$.}
+  {}
+  {thm:match-ten-realization}
+\ReaderSymbol{thm:match-ten-realization}{\F_2}
+  {Prime field}{Field}
+  {The field with two elements.}
+  {}
+  {thm:match-ten-realization}
+\ReaderSymbol{thm:match-ten-realization}{\overline{\F}_2}
+  {Algebraic closure}{Field}
+  {$\overline{\F}_2$ is the algebraic closure of the field with two elements.}
+  {}
+  {thm:match-ten-realization}
+
+% --- sec:transfer ---
+\ReaderUse{sec:transfer}{sec:introduction}{q}
+\ReaderUse{sec:transfer}{sec:introduction}{\PG}
+\ReaderUse{sec:transfer}{sec:introduction}{\cC}
+\ReaderUse{sec:transfer}{sec:introduction}{\rhoC}
+\ReaderSymbol{sec:transfer}{t_2(2,q)}
+  {Smallest complete arc}{Integer}
+  {The least size of an ordinary complete arc in $\PG(2,q)$.}
+  {}
+  {sec:transfer}
+\ReaderSymbol{sec:transfer}{H}
+  {Hole set}{Point set}
+  {Any set of points to be avoided.}
+  {}
+  {thm:transfer}
+\ReaderSymbol{sec:transfer}{B}
+  {Complete arc}{Arc}
+  {An ordinary complete arc.}
+  {}
+  {thm:transfer}
+\ReaderSymbol{sec:transfer}{b}
+  {Arc size}{Integer}
+  {The size of the complete arc.}
+  {}
+  {thm:transfer}
+\ReaderSymbol{sec:transfer}{g}
+  {Projectivity}{Element of $\operatorname{PGL}(3,q)$}
+  {A random projective transformation.}
+  {}
+  {thm:transfer}
+\ReaderSymbol{sec:transfer}{c}
+  {Exponent constant}{Constant}
+  {An absolute constant in the logarithmic factor.}
+  {}
+  {cor:kim-vu}
+
+% --- sec:nucleus ---
+\ReaderUse{sec:nucleus}{sec:introduction}{A}
+\ReaderUse{sec:nucleus}{sec:introduction}{q}
+\ReaderUse{sec:nucleus}{sec:introduction}{k}
+\ReaderUse{sec:nucleus}{sec:introduction}{r}
+\ReaderUse{sec:nucleus}{sec:introduction}{m}
+\ReaderUse{sec:nucleus}{sec:introduction}{\cC}
+\ReaderUse{sec:nucleus}{sec:introduction}{\rhoC}
+\ReaderSymbol{sec:nucleus}{a}
+  {Arc point other than the nucleus}{Point}
+  {A point of $A$ other than the nucleus.}
+  {}
+  {sec:nucleus}
+\ReaderUse{sec:nucleus}{sec:conic}{\IC}
+\ReaderUse{sec:nucleus}{sec:conic}{\ell}
+\ReaderSymbol{sec:nucleus}{\nu}
+  {Nucleus}{Point}
+  {For even $q$, the point on every tangent of the conic.}
+  {}
+  {sec:nucleus}
+
+% --- sec:examples ---
+\ReaderUse{sec:examples}{sec:introduction}{A}
+\ReaderUse{sec:examples}{sec:introduction}{q}
+\ReaderUse{sec:examples}{sec:introduction}{\cC}
+\ReaderUse{sec:examples}{sec:introduction}{\rhoC}
+\ReaderUse{sec:examples}{sec:introduction}{L_2}
+\ReaderUse{sec:examples}{sec:introduction}{U}
+\ReaderUse{sec:examples}{sec:introduction}{\F_q}
+\ReaderUse{sec:examples}{sec:introduction}{K}
+\ReaderSymbol{sec:examples}{\PG}
+  {Projective space}{Geometry}
+  {$\PG(n,K)$ is the projective space of dimension $n$ over the field $K$; over the field with $q$ elements it is written $\PG(n,q)$.}
+  {}
+  {sec:examples}
+\ReaderSymbol{sec:examples}{X}
+  {Homogeneous coordinate}{Coordinate}
+  {A coordinate of the plane.}
+  {}
+  {sec:examples}
+\ReaderAlias{sec:examples}{X}{Y}
+\ReaderAlias{sec:examples}{X}{Z}
+\ReaderSymbol{sec:examples}{V}
+  {Linear system}{Space of forms}
+  {A finite-dimensional system of homogeneous forms.}
+  {}
+  {lem:evaluation-obstruction}
+\ReaderSymbol{sec:examples}{V^*}
+  {Dual space}{Vector space}
+  {The linear functionals on the system.}
+  {}
+  {sec:examples}
+\ReaderSymbol{subsec:evaluation}{x}
+  {Projective point}{Point}
+  {A point, with a fixed vector representative.}
+  {}
+  {sec:examples}
+\ReaderSymbol{lem:evaluation-obstruction}{a}
+  {Point of A}{Point}
+  {A point where the form must not vanish.}
+  {}
+  {lem:evaluation-obstruction}
+\ReaderSymbol{lem:evaluation-obstruction}{U}
+  {Point set}{Finite set of points}
+  {Points at which the form must vanish.}
+  {}
+  {lem:evaluation-obstruction}
+\ReaderSymbol{lem:evaluation-obstruction}{A}
+  {Point set}{Finite set of points}
+  {Points at which the form must not vanish.}
+  {}
+  {lem:evaluation-obstruction}
+\ReaderSymbol{lem:evaluation-obstruction}{f}
+  {Form}{Member of the system}
+  {A homogeneous form of the linear system.}
+  {}
+  {lem:evaluation-obstruction}
+\ReaderSymbol{lem:evaluation-obstruction}{Z(f)}
+  {Zero set}{Point set}
+  {The points where the form vanishes.}
+  {}
+  {lem:evaluation-obstruction}
+\ReaderSymbol{lem:evaluation-obstruction}{u}
+  {Point of U}{Point}
+  {A point where vanishing is required.}
+  {}
+  {lem:evaluation-obstruction}
+\ReaderSymbol{lem:evaluation-obstruction}{W}
+  {Forms vanishing on U}{Subspace}
+  {The members of the system vanishing on $U$.}
+  {}
+  {lem:evaluation-obstruction}
+\ReaderSymbol{lem:evaluation-obstruction}{d}
+  {Dimension}{Integer}
+  {The dimension of $W$.}
+  {}
+  {lem:evaluation-obstruction}
+\ReaderSymbol{lem:line-triangle-obstruction}{d}
+  {Degree}{Integer}
+  {The degree of the forms considered.}
+  {}
+  {subsec:evaluation}
+\ReaderSymbol{lem:line-triangle-obstruction}{L}
+  {Line}{Line}
+  {The line holding three of the points.}
+  {}
+  {lem:line-triangle-obstruction}
+\ReaderSymbol{lem:line-triangle-obstruction}{U}
+  {Point set}{Set of points}
+  {The set containing the line-and-triangle pattern.}
+  {}
+  {lem:line-triangle-obstruction}
+\ReaderSymbol{prop:small-values}{\F_{16}}
+  {Field of sixteen elements}{Field}
+  {The field over which the eight-arc classification is made.}
+  {}
+  {thm:q16-quadratic}
+\ReaderSymbol{prop:small-values}{F}
+  {Standard frame}{Four points}
+  {The standard projective four-frame.}
+  {}
+  {lem:q16-contract}
+\ReaderSymbol{prop:small-values}{V}
+  {Zero set}{Curve}
+  {$V(f)$ is the set of points where the polynomial vanishes.}
+  {}
+  {prop:small-values}
+\ReaderSymbol{prop:small-values}{X}
+  {Homogeneous coordinate}{Coordinate}
+  {A coordinate of the plane.}
+  {}
+  {prop:small-values}
+\ReaderAlias{prop:small-values}{X}{Y}
+\ReaderAlias{prop:small-values}{X}{Z}
+\ReaderSymbol{lem:q16-contract}{\mathcal L_i}
+  {Certificate list}{List of arcs}
+  {A finite list of arcs with $i$ points.}
+  {}
+  {lem:q16-contract}
+\ReaderSymbol{lem:q16-contract}{\mathcal L_4}
+  {Particular lists}{Lists of arcs}
+  {The list whose arcs have the number of points in the subscript.}
+  {}
+  {lem:q16-contract}
+\ReaderAlias{lem:q16-contract}{\mathcal L_4}{\mathcal L_8}
+\ReaderAlias{lem:q16-contract}{\mathcal L_4}{\mathcal L_{i+1}}
+\ReaderSymbol{lem:q16-contract}{i}
+  {List index}{Integer}
+  {The number of points of the arcs in a list.}
+  {}
+  {lem:q16-contract}
+\ReaderSymbol{lem:q16-contract}{P}
+  {Arc in a list}{Arc}
+  {A member of a certificate list.}
+  {}
+  {lem:q16-contract}
+\ReaderSymbol{lem:q16-contract}{P'}
+  {Child arc}{Arc}
+  {The listed image of an extended arc.}
+  {}
+  {lem:q16-contract}
+\ReaderSymbol{lem:q16-contract}{x}
+  {Added point}{Point}
+  {A point extending the arc.}
+  {}
+  {lem:q16-contract}
+\ReaderSymbol{lem:q16-contract}{F}
+  {Standard frame}{Four points}
+  {The standard projective four-frame.}
+  {}
+  {lem:q16-contract}
+\ReaderSymbol{thm:q16-quadratic}{Q}
+  {Quadratic form}{Form}
+  {A nonzero homogeneous quadratic form, possibly singular.}
+  {}
+  {thm:q16-quadratic}
+\ReaderSymbol{thm:q16-quadratic}{Z(Q)}
+  {Zero set}{Point set}
+  {The points where the form vanishes.}
+  {}
+  {thm:q16-quadratic}
+\ReaderSymbol{thm:q16-quadratic}{\mathcal L_5}
+  {Certificate lists}{Lists of arcs}
+  {The checked lists of arcs by size.}
+  {}
+  {lem:q16-contract}
+\ReaderAlias{thm:q16-quadratic}{\mathcal L_5}{\mathcal L_6}
+\ReaderAlias{thm:q16-quadratic}{\mathcal L_5}{\mathcal L_7}
+\ReaderAlias{thm:q16-quadratic}{\mathcal L_5}{\mathcal L_8}
+\ReaderSymbol{cor:q16-exact}{\cC}
+  {Conic}{Nonsingular conic}
+  {Any nonsingular conic of $\PG(2,16)$.}
+  {}
+  {cor:q16-exact}
+
+% --- sec:reconstruction ---
+\ReaderUse{sec:reconstruction}{sec:introduction}{A}
+\ReaderUse{sec:reconstruction}{sec:introduction}{q}
+\ReaderUse{sec:reconstruction}{sec:introduction}{k}
+\ReaderUse{sec:reconstruction}{sec:introduction}{\cC}
+\ReaderUse{sec:reconstruction}{sec:introduction}{\PG}
+\ReaderUse{sec:reconstruction}{sec:introduction}{\rhoC}
+\ReaderUse{sec:reconstruction}{sec:introduction}{U}
+\ReaderUse{sec:reconstruction}{sec:introduction}{N}
+\ReaderSymbol{sec:reconstruction}{x}
+  {Point of the plane}{Point}
+  {Any point of the plane.}
+  {}
+  {sec:reconstruction}
+\ReaderSymbol{sec:reconstruction}{\ell}
+  {Line}{Line}
+  {A line of the plane; the secants of $A$ are the lines meeting $S$ in enough points.}
+  {}
+  {sec:reconstruction}
+\ReaderSymbol{sec:reconstruction}{S}
+  {Union of the secants}{Point set}
+  {$S=\PG(2,q)\setminus U(A)$.}
+  {}
+  {sec:reconstruction}
+\ReaderSymbol{sec:reconstruction}{B}
+  {Second arc}{Arc}
+  {Another arc with the same uncovered locus.}
+  {}
+  {prop:arc-reconstruction}
+\ReaderSymbol{sec:reconstruction}{X}
+  {Homogeneous coordinate}{Coordinate}
+  {A coordinate of the plane.}
+  {}
+  {sec:reconstruction}
+\ReaderAlias{sec:reconstruction}{X}{Y}
+\ReaderAlias{sec:reconstruction}{X}{Z}
+\ReaderSymbol{sec:reconstruction}{g}
+  {Semilinear projectivity}{Element of $\operatorname{P\Gamma L}_3(q)$}
+  {A collineation of the plane.}
+  {}
+  {cor:arc-reconstruction-algorithm}
+\ReaderSymbol{sec:reconstruction}{T}
+  {Corrupted locus}{Point set}
+  {Any point set close to the union of the secants.}
+  {}
+  {rem:noisy-reconstruction}
+\ReaderSymbol{sec:reconstruction}{e}
+  {Error budget}{Integer}
+  {The number of points in which the corrupted set may differ.}
+  {}
+  {rem:noisy-reconstruction}
+\ReaderSymbol{sec:reconstruction}{\F_5}
+  {Field of five elements}{Field}
+  {The field of the sharpness example.}
+  {}
+  {rem:arc-reconstruction-sharp}
+
+% --- app:verification ---
+\ReaderUse{app:verification}{sec:introduction}{q}
+\ReaderUse{app:verification}{sec:introduction}{m}
+\ReaderUse{app:verification}{sec:equality-classifications}{\F_8}
+\ReaderSymbol{app:verification}{x_9}
+  {Affine coordinate}{Field element}
+  {A coordinate of the last normalised point.}
+  {}
+  {thm:match-ten-realization}
+
+% --- app:witnesses ---
+\ReaderUse{app:witnesses}{sec:introduction}{q}
+\ReaderUse{app:witnesses}{sec:introduction}{A}
+\ReaderUse{app:witnesses}{sec:introduction}{\cC}
+\ReaderUse{app:witnesses}{sec:examples}{X}
+\ReaderSymbol{app:witnesses}{\alpha}
+  {Field generator}{Field element}
+  {Generator of the polynomial basis of the small field.}
+  {}
+  {app:witnesses}
+\ReaderSymbol{app:witnesses}{a_0}
+  {Base-three digits}{Integers}
+  {Digits encoding an element of the field of nine elements.}
+  {}
+  {app:witnesses}
+\ReaderAlias{app:witnesses}{a_0}{a_1}
+\ReaderUse{thm:q16-quadratic}{prop:small-values}{\F_{16}}
+\ReaderUse{cor:q16-exact}{prop:small-values}{\F_{16}}
+
+% --- references ---
+\ReaderUse{references}{sec:introduction}{q}
+\ReaderUse{references}{sec:introduction}{\PG}
+\ReaderUse{references}{sec:introduction}{k}
+\ReaderSymbol{references}{n}
+  {Points on a line}{Integer}
+  {In a $(k,n)$-arc, the largest number of its points on one line.}
+  {}
+  {references}

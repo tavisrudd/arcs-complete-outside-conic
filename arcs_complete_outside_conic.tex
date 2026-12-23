@@ -31,11 +31,12 @@
 \newcommand{\IH}{I_{\cH}}
 \newcommand{\rhoC}{\rho_{\cC}}
 \newcommand{\tmin}{t_2(2,q)}
+\input{reader-annotations}
 
 \title{Secant Defects with Prescribed Holes:\\
 Arcs, Caps, and Matching Designs}
 \author{Tavis Rudd}
-\date{November 2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -79,7 +80,7 @@ equations; matching design; oval; nucleus; finite projective plane.
 \noindent\textbf{2020 Mathematics Subject Classification.} 51E21, 51E15,
 05B25, 05B05.
 
-\section{Introduction}
+\section{Introduction}\label{sec:introduction}
 
 An arc in a projective plane is a set of points no three of which are
 collinear.  An arc is complete when it cannot be enlarged while remaining
@@ -147,6 +148,9 @@ Then
  +\sum_{y\in\cH}r(y)(m-r(y)).
 \]
 \end{theorem}
+\uses{thm:defect}%
+\ReaderPlate{2}%
+\ReaderInteractive{coverage}%
 
 \begin{corollary}[Equality rigidity and deletion stability]
 \label{cor:intro-rigidity}
@@ -165,6 +169,7 @@ nonmaximum concurrency cliques; after deleting at most
 \(m\Delta_{\cH}(A)\) secants, every surviving Kneser edge lies in a maximum
 concurrency clique.
 \end{corollary}
+\uses{thm:matching-design,cor:star-matching-realization,cor:bad-concurrence-stability}%
 
 \begin{theorem}[\(q+1\)-hole lower bound]
 \label{thm:main-conic}
@@ -184,6 +189,7 @@ then \(k\ge L_2(q)\).  In particular, every nonsingular conic satisfies
  \ge \sqrt{2q}+\frac32-\frac8{\sqrt{2q}}.
 \]
 \end{theorem}
+\uses{cor:q-plus-one-holes,thm:asymptotic}%
 
 \begin{theorem}[Exact small orders]
 \label{thm:intro-small-orders}
@@ -192,6 +198,7 @@ then \(k\ge L_2(q)\).  In particular, every nonsingular conic satisfies
  \rhoC(17)=9,\qquad \rhoC(19)=10.
 \]
 \end{theorem}
+\uses{prop:small-values,cor:q16-exact}%
 
 The universal identity, equality criterion, and stability statements have
 ordinary proofs in the text.  The exact small orders have separate finite
@@ -337,6 +344,9 @@ For every $k$-arc $A$ in a projective plane of order $q$,
    &=3\binom{k}{4}. \label{eq:second-moment}
 \end{align}
 \end{proposition}
+\uses{lem:max-index}%
+\ReaderPlate{1}%
+\ReaderCites{Hirschfeld1998,Ball1997}%
 
 These equations are the standard first two secant-index moments; see
 Hirschfeld~\cite[Chapter~9]{Hirschfeld1998} and
@@ -413,6 +423,9 @@ Then
 \end{equation}
 In particular, $\Delta_{\cH}(A)\ge0$.
 \end{theorem}
+\uses{prop:moments,lem:max-index}%
+\ReaderPlate{2}%
+\ReaderInteractive{local}%
 
 \begin{proof}
 Only points of $\cX_{\cH}(A)$ contribute to the sum in
@@ -479,6 +492,7 @@ Equality holds in either inequality if and only if
  r(y)\in\{0,m\}\quad(y\in\cH).
 \]
 \end{corollary}
+\uses{thm:defect}%
 
 \begin{proof}
 The two inequalities are respectively $\Delta_{\cH}(A)\ge0$ and its
@@ -501,6 +515,7 @@ $\cH$, then
 \label{eq:arbitrary-holes}
 \end{equation}
 \end{corollary}
+\uses{cor:coverage}%
 
 \begin{proof}
 Completeness gives
@@ -518,6 +533,7 @@ complete outside \(\cH\), then
 \]
 Consequently \(k\ge L_2(q)\).  No geometric property of \(\cH\) is used.
 \end{corollary}
+\uses{cor:arbitrary-holes}%
 
 \begin{proof}
 Corollary~\ref{cor:arbitrary-holes} gives the stronger inequality with the
@@ -539,6 +555,7 @@ Then
 \label{eq:stability}
 \end{equation}
 \end{corollary}
+\uses{thm:defect}%
 
 \begin{proof}
 For $2\le r\le m-1$,
@@ -578,6 +595,7 @@ and the second alternative splits further: if $D(A)\ge1$ then
 $m\Delta_{\cH}(A)\ge m$, while if $D(A)=0$ then $m\Delta_{\cH}(A)$ is
 $m-1$ times the number of holes of index one.
 \end{proposition}
+\uses{thm:defect,lem:max-index}%
 
 \begin{proof}
 The quantity $\frac6m\binom{k}{4}$ equals $(k-1)(k-2)(k-3)/2$ for even $k$
@@ -639,6 +657,8 @@ $Z=\{x\notin A:r(x)=m\}$, then
 and every secant of $A$ contains $k-3$ points of $Z$ when $k$ is even and
 $k-2$ points of $Z$ when $k$ is odd.
 \end{theorem}
+\uses{thm:defect,prop:moments,lem:max-index}%
+\ReaderPlate{3}%
 
 \begin{proof}
 Secants through a point outside an arc have pairwise disjoint endpoint
@@ -669,6 +689,7 @@ Its lines are the \(k\) star lines of size \(k-1\), one for each point of
 \(m=\lfloor k/2\rfloor\).  If the original plane is Desarguesian over
 \(K\), this is a rank-three projective realization over \(K\).
 \end{corollary}
+\uses{thm:matching-design}%
 
 \begin{proof}
 The dual secant-points for two edges of \(K_k\) lie on a star line when
@@ -698,6 +719,8 @@ The second bound says equivalently that there is a set
 \(|D|\le m\Delta_{\cH}(A)\), such that every two secants outside \(D\)
 with disjoint endpoint pairs meet at a point of secant index \(m\).
 \end{corollary}
+\uses{thm:defect,thm:matching-design}%
+\ReaderPlate{4}%
 
 \begin{proof}
 At an off-hole centre of index \(r\),
@@ -740,6 +763,7 @@ every prescribed hole set disjoint from it satisfy
  \Delta_{\cH}(A)\ge2.
 \]
 \end{corollary}
+\uses{cor:bad-concurrence-stability,thm:matching-design}%
 
 \begin{proof}
 The maximum-index concurrence cliques form a packing of $b$ maximum
@@ -763,6 +787,7 @@ thus forces $v-b\ge2$, proving the claim.
 
 \begin{remark}[Slack in the deletion bound]
 \label{rem:deletion-slack}
+\uses{cor:bad-concurrence-stability,thm:defect}%
 The proof records why the vertex-cover bound can be strict.  Include
 hole points of index \(1\) with zero deletion cost, let
 \(\mathcal B_R\) be the off-hole centres with \(2\le r<m\), and let
@@ -809,6 +834,7 @@ If moreover $k\ge6$ is even and equality holds, then
  q\in\left\{k-2,\binom{k-1}{2}+1\right\}.
 \]
 \end{corollary}
+\uses{cor:arbitrary-holes,cor:coverage}%
 
 \begin{proof}
 Maximality in the affine plane is equivalent to every affine point outside
@@ -860,6 +886,7 @@ If $A$ is $\cC$-complete, then
 \label{eq:conic-complete}
 \end{equation}
 \end{corollary}
+\uses{cor:coverage}%
 
 \begin{proof}
 Apply Corollary~\ref{cor:coverage} with $\cH=\cC$, using
@@ -885,6 +912,7 @@ Let $k\ge6$ be even.  If a $\cC$-complete $k$-arc has zero defect, then
 In the first two cases every point of $\cC$ has index $k/2$; in the third,
 exactly $k-1$ conic points have that index.
 \end{corollary}
+\uses{thm:matching-design,thm:defect}%
 
 \begin{proof}
 Put $Q=k-2$ and let $Z=\{x\notin A:r(x)=m\}$.  Then
@@ -921,6 +949,7 @@ Let $k\ge7$ be odd.  If a $\cC$-complete $k$-arc has zero defect, then
 If $s$ is the number of conic points of index $(k-1)/2$, then the
 corresponding values of $s$ are respectively $q,q,k-1$.
 \end{corollary}
+\uses{thm:defect}%
 
 \begin{proof}
 Put $Q=k-1$, $m=Q/2$, and
@@ -943,6 +972,7 @@ Let $q$ be a power of two, let $k\ge7$ be odd, and let $A$ be a $k$-arc
 disjoint from $\cC$.  Then $A$ is $\cC$-complete with zero defect if and
 only if $k=q+1$, $A$ is an oval, and its nucleus belongs to $\cC$.
 \end{corollary}
+\uses{cor:odd-equality-spectrum,thm:defect}%
 
 \begin{proof}
 Put $Q=k-1$.  The value $\binom Q2$ in
@@ -969,6 +999,7 @@ $\cC$-complete with zero defect.
 Let \(k\ge6\) be even, let \(q\) be a power of two, and suppose that a
 \(\cC\)-complete \(k\)-arc has zero defect.  Then \(k=q+2\).
 \end{corollary}
+\uses{cor:even-equality-spectrum,thm:defect}%
 
 The proof first removes one candidate order arithmetically.  In the remaining
 exceptional order, parity excludes \(\nu\in A\) and then forces
@@ -1065,6 +1096,7 @@ Moreover, if \(Q\ge4\) is an even prime power and \(d\ge2\), no
 \(\cC\)-complete \((Q+2)\)-arc in
 \(\PG(2,Q^d)\setminus\cC\) has zero defect.
 \end{corollary}
+\uses{cor:even-equality-spectrum,thm:matching-design,thm:match-ten-realization}%
 
 \begin{proof}
 For $k=8,10,12$, the three candidate orders are respectively
@@ -1125,6 +1157,7 @@ Then
 \label{eq:L2}
 \end{equation}
 \end{corollary}
+\uses{cor:conic-bound}%
 
 \begin{proof}
 For $q\ge3$ a set of at most two points has at most one secant, and
@@ -1214,6 +1247,7 @@ Consequently, as $q$ tends to infinity through prime powers,
 \label{eq:liminf}
 \end{equation}
 \end{theorem}
+\uses{cor:conic-bound,lem:polynomial-estimate,cor:exact-integer-bound}%
 
 \begin{proof}
 For \(q=2\) the right side of~\eqref{eq:asymptotic-lower} is negative, so
@@ -1270,6 +1304,7 @@ additive constant moves.
 
 \begin{theorem}[Large prescribed hole sets]
 \label{thm:large-holes}
+\uses{thm:asymptotic}%
 For each $q$ in an infinite set of prime powers, let $\cH_q$ be a set of
 $h_q$ points of a projective plane of order $q$ and let $A_q$ be a
 $k_q$-arc disjoint from $\cH_q$ and complete outside $\cH_q$.  If
@@ -1281,6 +1316,7 @@ $h_q/q^{3/2}\to\lambda$, then
 In particular the constant $3/2$ of~\eqref{eq:liminf} persists whenever
 $h_q=o(q^{3/2})$.
 \end{theorem}
+\uses{cor:arbitrary-holes}%
 
 \begin{proof}
 Drop the nonnegative term $\IH(A_q)/m$ from~\eqref{eq:arbitrary-holes}:
@@ -1309,6 +1345,7 @@ exactly $\lambda/\sqrt2$ in the bound stated.
 
 \begin{remark}[The scale of the conic term]
 \label{rem:scale}
+\uses{cor:conic-bound,thm:asymptotic}%
 Every secant meets $\cC$ in at most two points, so
 \[
  0\le\IC(A)\le2\binom{k}{2}.
@@ -1324,6 +1361,7 @@ additional mechanism, not merely a spectral estimate for $\IC(A)$.
 
 \begin{remark}[Ordinary completion as independent domination]
 \label{rem:independent-domination}
+\uses{def:relative}%
 A $\cC$-complete arc is one step from an ordinary complete arc, and the
 step is a graph problem on the uncovered locus.  Let $A$ be
 $\cC$-complete with $U=U(A)\subseteq\cC$, and let $\Gamma_A$ be the
@@ -1386,6 +1424,7 @@ In particular, a cap complete outside $\cH$ with $|\cH|=h$ satisfies
 \label{eq:cap-arbitrary-holes}
 \end{equation}
 \end{theorem}
+\uses{prop:moments,lem:max-index,thm:defect}%
 
 \begin{proof}
 The first equation counts incidences as in Proposition~\ref{prop:moments}.
@@ -1408,7 +1447,7 @@ disjoint endpoints may be skew, so the Kneser graph of
 Theorem~\ref{thm:matching-design} no longer decomposes into concurrence
 cliques.  What is gained is a term, $c_4(A)$, that the geometry constrains.
 
-\subsection{Coplanar quadruples through a secant}
+\subsection{Coplanar quadruples through a secant}\label{subsec:coplanar-quadruples}
 
 Fix a secant $\ell$ with endpoints $a,b$ and let
 \[
@@ -1447,6 +1486,7 @@ $T_\ell\ge B_n(k,q)$, with equality exactly when every plane through
 $\ell$ contains $s$ or $s+1$ further cap points, and
 $c_4(A)\ge\frac16\binom{k}{2}B_n(k,q)$.
 \end{lemma}
+\uses{eq:pencil}%
 
 \begin{proof}
 For integers $z$ and $s$,
@@ -1474,7 +1514,7 @@ between points and a selected family.  The two papers use the same counting
 step on different incidence structures, and neither result contains the
 other.
 
-\subsection{A secant-local coverage bound}
+\subsection{A secant-local coverage bound}\label{subsec:secant-local}
 
 Replacing $c_4(A)$ by its lower bound in~\eqref{eq:cap-arbitrary-holes} is
 not the best use of~\eqref{eq:secant-collisions}.  The intersections on a
@@ -1504,6 +1544,7 @@ the sum running over the secants of $A$.  Consequently
 \label{eq:secant-local-explicit}
 \end{equation}
 \end{theorem}
+\uses{lem:pencil-bound,eq:secant-collisions,thm:cap-defect-identity}%
 
 \begin{proof}
 Let $Y$ be the set of points outside $A$ on at least one secant.  Then
@@ -1556,6 +1597,7 @@ Hence
 $T_\ell\le\tfrac12\bigl(\sqrt{(k-2)^2+2(k-2)\Lambda(A)}-(k-2)\bigr)$
 and $r(x)\le\sqrt{\Lambda(A)+1}$.
 \end{proposition}
+\uses{thm:cap-defect-identity,lem:max-index,eq:pencil,thm:secant-local-coverage}%
 
 \begin{proof}
 For a plane $\pi\supset\ell$ let $r_\pi(x)$, $x\in\pi\setminus A$, count
@@ -1600,7 +1642,7 @@ This is an unconditional restriction on how the coplanar quadruples are
 distributed over the secants, though far from the concentration at scale
 $q$ that the higher-dimensional problem in the conclusion asks for.
 
-\subsection{Three dimensions}
+\subsection{Three dimensions}\label{subsec:three-dimensions}
 
 In $\PG(3,q)$ a secant lies in $t=q+1$ planes, so for $q+3\le k\le2q+4$
 the balanced occupancies are $1$ and $2$ and $B_3(k,q)=k-q-3$.  A pair
@@ -1638,6 +1680,7 @@ $\frac12+\frac3{\sqrt2}=2.621\ldots$, and for caps complete outside a
 nonsingular quadric, which has $q^2+1$ or $(q+1)^2$ points ($\lambda=1$),
 it is $\frac12+\sqrt2$.
 \end{corollary}
+\uses{thm:secant-local-coverage,eq:pencil}%
 
 \begin{proof}
 For $k\ge q+3$, $T_\ell\ge k-q-3$ on every secant and
@@ -1672,7 +1715,7 @@ in the sources we could consult; the additive term in
 \eqref{eq:pg3q-asymptotic} is, to our knowledge, the first refinement of
 the counting bound for complete caps in $\PG(3,q)$.
 
-\subsection{Four and more dimensions}
+\subsection{Four and more dimensions}\label{subsec:higher-dimensions}
 
 At the covering scale $k\asymp q^{(n-1)/2}$ a secant lies in
 $t=\theta_{n-2}\asymp q^{n-2}$ planes, and $k-2<t$ for large $q$ as soon
@@ -1725,7 +1768,7 @@ such a proportion.  The higher-dimensional problem is therefore to force
 coplanar quadruples that are both numerous and spread over the secants;
 it is stated as a problem in the conclusion.
 
-\section{Conclusion and further questions}
+\section{Conclusion and further questions}\label{sec:conclusion}
 
 The prescribed-hole identity retains the local equality and stability data
 discarded by the usual scalar secant count.  At zero defect those local
@@ -1735,7 +1778,8 @@ also restricts equality and isolates the finite obstruction at \(q=16\).
 The appendices record secondary consequences and the exact formal and
 computational trust boundaries.
 
-\begin{problem}
+\begin{problem}\label{prob:small-arcs}
+\uses{rem:scale,thm:defect}%
 Construct $\cC$-complete arcs of size $O(\sqrt q)$, or prove that this is
 impossible for an infinite family.  The upper-bound transfer in
 Appendix~\ref{sec:transfer} currently supplies only
@@ -1757,7 +1801,8 @@ $\liminf(\rhoC(q)-\sqrt{2q})\ge\frac32+\frac{\eta\varepsilon}{1-\varepsilon}$.
 Whether rank-three geometry forces such a proportion is open.
 \end{problem}
 
-\begin{problem}
+\begin{problem}\label{prob:coplanar-quadruples}
+\uses{lem:pencil-bound,thm:secant-local-coverage,prop:plane-fan}%
 In $\PG(n,q)$ with $n\ge4$, the pencil bound of
 Section~\ref{sec:caps} is vacuous at the covering scale, and complete caps
 with no coplanar quadruple exist.  Find a lower bound on the number
@@ -1770,7 +1815,8 @@ $T_\ell$ at $O(k\sqrt q)$ near the counting bound, which is the only
 unconditional concentration bound so far.
 \end{problem}
 
-\begin{problem}
+\begin{problem}\label{prob:pg3q-attained}
+\uses{cor:pg3q-complete-caps}%
 Determine whether the secant-local bound of
 Corollary~\ref{cor:pg3q-complete-caps} is attained.  Equality forces the
 secants of a complete cap in $\PG(3,q)$ to split into concurrent bundles of
@@ -1822,6 +1868,8 @@ form.
 \(\Delta_{\cH}(A)\ge2\) with respect to every prescribed hole set.
 \end{enumerate}
 \end{corollary}
+\uses{thm:matching-design,cor:matching-nonexistence-gap}%
+\ReaderCites{AlspachHeinrich1990}%
 
 \begin{proof}
 For six points, the three intersections of opposite sides of any complete
@@ -1874,6 +1922,8 @@ only if
 \]
 The other abstract design has no rank-three realization over any field.
 \end{theorem}
+\uses{def:rank-three-realization,app:verification,app:rank-three-certificates}%
+\ReaderCites{AlspachHeinrich1990,ReichardWoldar2022,Mathon1981}%
 
 The proof keeps three layers separate.  Mathon's theorem supplies the two
 abstract matching-design classes; the partial-geometry calculation translates
@@ -1963,6 +2013,7 @@ a field \(K\) is carried by an element of \(\operatorname{PGL}(3,K)\) onto
 the regular hyperoval of \(\PG(2,8)\), embedded in \(\PG(2,K)\) through
 \(\F_8\subseteq K\).
 \end{corollary}
+\uses{thm:match-ten-realization}%
 
 \begin{proof}
 By Theorem~\ref{thm:match-ten-realization}, \(K\) has characteristic two
@@ -2002,6 +2053,8 @@ Let \(k\ge6\) and \(m=\lfloor k/2\rfloor\).  No simple
 \(\operatorname{MATCH}(k,m,1)\) design has a rank-three projective
 realization over a field of characteristic zero.
 \end{theorem}
+\uses{def:rank-three-realization,lem:max-index,eq:hirzebruch}%
+\ReaderCites{Hirzebruch1983,Pokora2020}%
 
 \begin{proof}
 Let \(K\) have characteristic zero and suppose a realization exists.  Its
@@ -2083,6 +2136,7 @@ If $t_2(2,q)\le q$, then
 More generally, every complete $b$-arc with $b\le q$ has a projective image
 disjoint from the prescribed conic.
 \end{corollary}
+\uses{thm:transfer}%
 
 \begin{proof}
 Take $H=\cC$, so $|H|=q+1$.  For integral $b\le q$ one has
@@ -2106,6 +2160,8 @@ For some absolute constant $c$ and all sufficiently large prime powers $q$,
  \rhoC(q)\le\sqrt q(\log q)^c.
 \]
 \end{corollary}
+\uses{cor:conic-transfer}%
+\ReaderCites{KimVu2003}%
 
 The transfer does not exploit the conic and is unlikely to be sharp.  It
 nevertheless supplies a uniform upper bound without having to preserve the
@@ -2134,6 +2190,7 @@ If $A$ is $\cC$-complete, then
 \label{eq:nucleus-in}
 \end{equation}
 \end{proposition}
+\uses{cor:conic-bound}%
 
 \begin{proof}
 For every $a\in A\setminus\{\nu\}$, the line $\nu a$ is tangent to
@@ -2167,6 +2224,7 @@ Consequently,
 \label{eq:nucleus-out}
 \end{equation}
 \end{proposition}
+\uses{lem:max-index,cor:conic-bound}%
 
 \begin{proof}
 The nucleus is a required point outside $A\cup\cC$, so relative
@@ -2187,6 +2245,7 @@ Every $\cC$-complete arc in even characteristic satisfies
 Consequently, inequality~\eqref{eq:conic-complete} can always be strengthened
 by replacing its final term by at least $-1/m$.
 \end{corollary}
+\uses{prop:nucleus-in,prop:nucleus-out}%
 
 \begin{proof}
 If the nucleus belongs to $A$, Proposition~\ref{prop:nucleus-in} gives
@@ -2221,7 +2280,7 @@ and sizes $8,9$ at $q=19$; checked witnesses attain sizes $8,9,10$.  At
 $q=16$, the defect bound and a checked witness give
 $8\le\rhoC(16)\le9$, and the checked covering list excludes eight.
 
-\subsection{Evaluation obstruction}
+\subsection{Evaluation obstruction}\label{subsec:evaluation}
 
 The algebraic rejection used in that classification is an instance of the
 following elementary linear-algebra observation.  Linear systems of
@@ -2301,7 +2360,7 @@ exhibit $\binom{d+2}{2}$ uncovered points whose Veronese evaluation matrix is
 invertible.  This formulation is not specific to conics.
 
 \subsection{Small values and the classification over
-\texorpdfstring{$\F_{16}$}{F16}}
+\texorpdfstring{$\F_{16}$}{F16}}\label{subsec:small-values}
 
 \begin{proposition}\label{prop:small-values}
 For the standard conic
@@ -2317,6 +2376,7 @@ in the indicated projective planes,
 \end{gathered}
 \]
 \end{proposition}
+\uses{cor:exact-integer-bound,app:witnesses,app:verification}%
 
 \begin{proof}
 For $q=3$, an arc of size at most two has at most one secant and leaves at
@@ -2393,6 +2453,7 @@ form $Q$ such that
 \]
 The assertion includes singular quadratic forms.
 \end{theorem}
+\uses{lem:q16-contract,lem:line-triangle-obstruction,lem:evaluation-obstruction,app:q16-certificates,app:witnesses}%
 
 \begin{proof}
 \emph{Covering list.}
@@ -2448,6 +2509,7 @@ For every nonsingular conic $\cC\subseteq\PG(2,16)$,
  \rhoC(16)=9.
 \]
 \end{corollary}
+\uses{cor:exact-integer-bound,thm:q16-quadratic,app:witnesses}%
 
 \begin{proof}
 Equation~\eqref{eq:L2} gives $L_2(16)=8$.  If a $\cC$-complete eight-arc
@@ -2532,6 +2594,7 @@ of points incident with $k-1$ such lines.  Moreover,
  \operatorname{Stab}_{\operatorname{P\Gamma L}_3(q)}(A).
 \]
 \end{corollary}
+\uses{prop:arc-reconstruction}%
 
 \begin{proof}
 Every secant lies in $S$ and has $q+1>N$ points.  A nonsecant line meets
@@ -2545,6 +2608,7 @@ $gA=A$.
 
 \begin{remark}[Reconstruction from a corrupted locus]
 \label{rem:noisy-reconstruction}
+\uses{cor:arc-reconstruction-algorithm}%
 The threshold in Corollary~\ref{cor:arc-reconstruction-algorithm} has
 room for errors.  Let $T$ be any point set with $|T\,\triangle\,S|\le e$.
 A secant meets $S$ in all $q+1$ of its points and a non-secant line in at
@@ -2557,6 +2621,7 @@ axioms enter, so this holds in every projective plane of order $q$.
 
 \begin{remark}[Sharpness of the strict threshold]
 \label{rem:arc-reconstruction-sharp}
+\uses{prop:small-values}%
 The strict inequality cannot in general be weakened to
 $q+1\ge\binom{k}{2}$.  For the projective four-frame $A$ over $\F_5$,
 Proposition~\ref{prop:small-values} gives $U(A)=\cC(\F_5)$, while
@@ -2570,8 +2635,9 @@ uncovered locus $\cC(\F_5)$.
 
 \section{Computational and formal verification}
 \label{app:verification}
+\ReaderFocus{thm:q16-quadratic}%
 
-\subsection{Formal gate and evidence roles}
+\subsection{Formal gate and evidence roles}\label{app:formal-gate}
 
 This appendix is not part of the first-pass mathematical route.  Its job is to
 separate three evidence roles: ordinary proofs with independent formalization,
@@ -2592,9 +2658,10 @@ odd-order supplement is recorded separately in
 \end{center}
 The archived \texttt{finitegeom} release 0.2.0 has DOI
 \href{https://doi.org/10.5281/zenodo.21664257}
-{\texttt{10.5281/zenodo.21664257}}; the later supplement is fixed at public
-commit \href{https://github.com/tavisrudd/finitegeom/commit/575cf3e991168fb96eb24c318263c5d0552aa531}
-{\texttt{575cf3e9}}.  The generated order-\(16\) proof is distributed
+{\texttt{10.5281/zenodo.21664257}}; the later supplement and the formal proof
+of Proposition~\ref{prop:intrinsic-defect} are fixed at public
+commit \href{https://github.com/tavisrudd/finitegeom/commit/3e99b129b4dafe4af7addb69fd05eb7f5119f200}
+{\texttt{3e99b129}}.  The generated order-\(16\) proof is distributed
 separately in \texttt{finitegeom-q16-certificates}, fixed at public commit
 \href{https://github.com/tavisrudd/finitegeom-q16-certificates/commit/0b04429b6da2226f5cb53d299264cb782e54e000}
 {\texttt{0b04429b}} and pinned there to \texttt{finitegeom} commit
@@ -2603,9 +2670,10 @@ This appendix states the mathematical certificate contracts and the trust
 boundary; raw generated certificates, generators, and replay scripts remain
 in that package.
 
-Those two gates also check the discrete gap, complete-affine equality orders,
-three-value equality spectra, and the standard-conic characteristic-two
-conclusions.  The identification of an arbitrary equality oval or hyperoval
+The first gate also checks Proposition~\ref{prop:intrinsic-defect}
+(multiplied by \(m\)), including the discrete gap~\eqref{eq:gap};
+complete-affine equality orders; three-value equality spectra; and the
+standard-conic characteristic-two conclusions.  The identification of an arbitrary equality oval or hyperoval
 with its prescribed-conic configuration remains a paper proof.
 
 The complete \texttt{\#print axioms} output for the cited gate theorems is
@@ -2734,6 +2802,7 @@ hypothesis is the coordinate form of noncollinearity for the three off-line
 points.
 
 \section{Finite-field witnesses}\label{app:witnesses}
+\ReaderFocus{prop:small-values}%
 
 All coordinates below are relative to the standard conic
 \[

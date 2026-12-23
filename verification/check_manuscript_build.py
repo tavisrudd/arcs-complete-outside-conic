@@ -67,6 +67,7 @@ def deterministic_environment() -> dict[str, str]:
 def build_pdf(build_root: Path) -> bytes:
     """Build the manuscript from a clean copy of the tracked source."""
     shutil.copy2(PAPER / SOURCE, build_root / SOURCE)
+    shutil.copy2(PAPER / "reader-annotations.tex", build_root / "reader-annotations.tex")
 
     completed = subprocess.run(
         ["latexmk", "-xelatex", "-interaction=nonstopmode", "-halt-on-error", SOURCE],

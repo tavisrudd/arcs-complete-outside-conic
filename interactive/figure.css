@@ -1,0 +1,19 @@
+#reader .arcs-fig svg{max-width:25em;margin:.35em auto}
+.arcs-fig .arcs-grid{stroke:var(--rule);stroke-width:1;fill:none}
+.arcs-fig .arcs-hole{stroke:var(--muted);stroke-width:1.3;stroke-dasharray:3 2;fill:none}
+.arcs-fig .arcs-arc{fill:var(--ink)}
+.arcs-fig .arcs-r0{fill:none;stroke:var(--muted);stroke-width:1.2}
+.arcs-fig .arcs-r1{fill:var(--blue)}
+.arcs-fig .arcs-r2{fill:var(--rust)}
+.arcs-fig .arcs-r3{fill:none;stroke:var(--rust);stroke-width:2.2}
+.arcs-fig .arcs-axis{fill:var(--muted)}
+.arcs-fig .arcs-middle{text-anchor:middle}
+.arcs-fig .arcs-key{display:flex;flex-wrap:wrap;justify-content:center;gap:.2em 1.1em;color:var(--muted);margin:.35em 0}
+.arcs-fig .arcs-key span{display:inline-flex;align-items:center;gap:.35em}
+#reader .arcs-fig .arcs-key svg{width:1.1em;height:1.1em;margin:0;flex:none}
+.arcs-fig .arcs-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.2em .8em;margin:.3em 0}
+.arcs-fig output{min-width:1.6em;text-align:center;font:inherit}
+.arcs-fig .arcs-box{fill:color-mix(in srgb,var(--blue) 14%,transparent);stroke:var(--blue);stroke-width:1}
+.arcs-fig .arcs-box.arcs-hole-box{fill:color-mix(in srgb,var(--rust) 14%,transparent);stroke:var(--rust)}
+.arcs-fig .arcs-note{text-align:center;color:var(--muted)}
+#reader .arcs-fig .arcs-row button{min-width:40px}

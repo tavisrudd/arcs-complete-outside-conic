@@ -1,0 +1,81 @@
+{
+  "context": "An [arc](term:arc) is complete when every other point of the plane lies on one of its [secants](term:arc). Here a set of [holes](term:holes) is allowed to stay uncovered. Two classical counting equations, one for incidences between points and secants and one for pairs of secants through a common point, split between the holes and the remaining points, leave an exact remainder, the [defect](term:defect), written as a sum of nonnegative local terms.",
+  "figure": {
+    "title": "Where does the coverage go?",
+    "text": "Add the secants of a four-point arc over \\(\\mathbb F_5\\) or a six-point arc over \\(\\mathbb F_{11}\\) one at a time and watch how often each point is hit. The index of a point is the number of secants through it, and a required point is one outside the arc and the holes. Both arcs cover every point off the [conic](term:conic). With all secants drawn, the first has [defect](term:defect) zero and the second does not, because some points are hit by exactly two secants."
+  },
+  "results": [
+    [
+      "thm:main",
+      "for any set of holes in any finite projective plane"
+    ],
+    [
+      "thm:main-conic",
+      "in any projective plane, when the secants cover every point outside the arc and the q+1 holes"
+    ]
+  ],
+  "guides": [
+    {
+      "pdf": "visual_proof/guide.pdf",
+      "text": "Visual companion"
+    }
+  ],
+  "matters": [
+    "The remainder says where counting is wasteful: required points hit more than once, and holes hit at all, but in both cases fewer than \\(\\lfloor k/2\\rfloor\\) times. When it vanishes and \\(k\\ge4\\), the points where secants meet give a [matching design](term:matching-design).",
+    "A positive defect still says something: removing at most \\(m\\Delta\\) secants, where \\(\\Delta\\) is the defect and \\(m=\\lfloor k/2\\rfloor\\), ensures that any two remaining secants with no arc point in common meet in a point lying on \\(m\\) secants.",
+    "When the holes form a [conic](term:conic), an arc complete outside it has at least \\(\\sqrt{2q}+\\tfrac32-\\tfrac8{\\sqrt{2q}}\\) points. Sharper estimates of the term that counts hits on the conic cannot improve the constant \\(\\tfrac32\\) ([Remark 4.11](result:rem:scale))."
+  ],
+  "terms": {
+    "arc": {
+      "title": "Arc and secant",
+      "text": "An arc is a set of points of a projective plane with no three on a line. A secant is a line through two of its points. The arc is complete outside a set \\(\\mathcal H\\) when every point outside the arc and \\(\\mathcal H\\) lies on a secant.",
+      "pictures": [],
+      "more": {
+        "text": "Introduction of the paper",
+        "url": "https://tavisrudd.github.io/arcs-complete-outside-conic/arcs_complete_outside_conic.pdf#page=1"
+      }
+    },
+    "holes": {
+      "title": "Prescribed holes",
+      "text": "A set \\(\\mathcal H\\) of points, chosen in advance and disjoint from the arc, that the secants need not cover.",
+      "pictures": [],
+      "more": {
+        "text": "The defect theorem",
+        "url": "https://tavisrudd.github.io/arcs-complete-outside-conic/arcs_complete_outside_conic.pdf#page=2"
+      }
+    },
+    "defect": {
+      "title": "Coverage defect",
+      "text": "The number of required points the secants could cover by the two counting equations, minus the number they do cover. Multiplied by \\(m=\\lfloor k/2\\rfloor\\), it is a sum of products that are never negative.",
+      "pictures": [],
+      "more": {
+        "text": "Theorem 1.2 in the paper",
+        "url": "https://tavisrudd.github.io/arcs-complete-outside-conic/arcs_complete_outside_conic.pdf#page=2"
+      }
+    },
+    "conic": {
+      "title": "Nonsingular conic",
+      "text": "The zero set of a nondegenerate quadratic form in the plane, such as \\(XZ=Y^2\\). It has \\(q+1\\) points in a plane of order \\(q\\).",
+      "pictures": [],
+      "more": {
+        "text": "Specialization to a conic",
+        "url": "https://tavisrudd.github.io/arcs-complete-outside-conic/arcs_complete_outside_conic.pdf#page=11"
+      }
+    },
+    "matching-design": {
+      "title": "Matching design",
+      "text": "A family of matchings with \\(s\\) edges in the complete graph \\(K_n\\) such that every pair of disjoint edges lies in exactly \\(\\lambda\\) of them; written \\(\\operatorname{MATCH}(n,s,\\lambda)\\).",
+      "pictures": [],
+      "more": {
+        "text": "The concurrency theorem",
+        "url": "https://tavisrudd.github.io/arcs-complete-outside-conic/arcs_complete_outside_conic.pdf#page=8"
+      }
+    }
+  },
+  "related": [
+    {
+      "paper": "integral-secant-arcs",
+      "relation": "The pencil remainder in the section on caps uses the same counting step as that paper's treatment of complete (k,n)-arcs, on a different incidence structure; neither result contains the other."
+    }
+  ]
+}
