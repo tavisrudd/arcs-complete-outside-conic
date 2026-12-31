@@ -107,7 +107,7 @@ Secant moments, prescribed holes, equality and stability for arcs. Read the [pri
 Rebuild the manuscript and check the tracked PDF against that build:
 
 ```text
-nix develop .#manuscript --command \
+nix develop path:./toolchain#manuscript --command \
   python3 verification/check_manuscript_build.py
 ```
 

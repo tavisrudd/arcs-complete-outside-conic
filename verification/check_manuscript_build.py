@@ -24,7 +24,7 @@ this check.
 The TeX toolchain must come from the paper's pinned flake rather than the
 mutable flake registry, so that the engine version, and with it the embedded
 producer string and font subset tags, are fixed. Invoke through
-``nix develop .#manuscript --command python3 verification/check_manuscript_build.py``.
+``nix develop path:./toolchain#manuscript --command python3 verification/check_manuscript_build.py``.
 """
 
 from __future__ import annotations
